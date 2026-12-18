@@ -1,1977 +1,751 @@
 <!DOCTYPE html>
 <html lang="uz" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>32-maktab_official_2027 — Rasmiy Veb Portal</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>32-maktab | Kirib kelayotgan 2027-yil muborak bo‘lsin!</title>
 
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            darkBg: '#060a14',
+            cardBg: '#0f172a',
+            gold: '#fbbf24',
+            cyanGlow: '#22d3ee',
+          },
+          keyframes: {
+            shimmer: {
+              '0%, 100%': { backgroundPosition: '0% 50%' },
+              '50%': { backgroundPosition: '100% 50%' },
+            },
+            floatY: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            },
+            spinSlow: {
+              '0%': { transform: 'translate(-50%, -50%) rotate(0deg)' },
+              '100%': { transform: 'translate(-50%, -50%) rotate(360deg)' },
+            },
+          },
+          animation: {
+            shimmer: 'shimmer 6s ease infinite',
+            floatY: 'floatY 5s ease-in-out infinite',
+            spinSlow: 'spinSlow 36s linear infinite',
+          },
+        },
+      },
+    };
+  </script>
 
-    <!-- Supabase JS v2 -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      background-color: #060a14;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
 
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            950: '#040914',
-                            900: '#071022',
-                            800: '#0d1d3a',
-                            700: '#152c56',
-                        },
-                        gold: {
-                            300: '#fde047',
-                            400: '#facc15',
-                            500: '#eab308',
-                            600: '#ca8a04',
-                        }
-                    },
-                    animation: {
-                        'float-slow': 'floatSlow 6s ease-in-out infinite',
-                        'pulse-glow': 'pulseGlow 2.8s ease-in-out infinite',
-                        'shimmer': 'shimmer 3s linear infinite',
-                    },
-                    keyframes: {
-                        floatSlow: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-10px)' },
-                        },
-                        pulseGlow: {
-                            '0%, 100%': { boxShadow: '0 0 25px rgba(250, 204, 21, 0.35), 0 0 50px rgba(59, 130, 246, 0.2)' },
-                            '50%': { boxShadow: '0 0 40px rgba(250, 204, 21, 0.65), 0 0 75px rgba(59, 130, 246, 0.38)' },
-                        },
-                        shimmer: {
-                            '0%': { backgroundPosition: '-200% center' },
-                            '100%': { backgroundPosition: '200% center' },
-                        }
-                    }
-                }
-            }
-        };
-    </script>
+    /* Gradient sarlavha */
+    .festive-text {
+      background: linear-gradient(120deg, #fde68a, #fbbf24, #67e8f9, #22d3ee, #fde68a);
+      background-size: 220% 220%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 6s ease infinite;
+    }
 
-    <style>
-        body {
-            font-family: 'Inter', system-ui, sans-serif;
-            background-color: #040914;
-            color: #f8fafc;
-            overflow-x: hidden;
-        }
+    /* Shisha uslubidagi kartalar */
+    .glass {
+      background: linear-gradient(145deg, rgba(19, 31, 58, 0.78), rgba(9, 14, 28, 0.88));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.16);
+      box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.6);
+    }
 
-        .glass-card {
-            background: rgba(13, 29, 58, 0.58);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
+    .glass-hover {
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
 
-        .gold-gradient-text {
-            background: linear-gradient(90deg, #fef08a 0%, #facc15 35%, #ffffff 50%, #f59e0b 75%, #fef08a 100%);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            animation: shimmer 4.5s linear infinite;
-        }
+    .glass-hover:hover {
+      transform: translateY(-6px);
+      border-color: rgba(34, 211, 238, 0.45);
+      box-shadow: 0 22px 45px -12px rgba(34, 211, 238, 0.16);
+    }
 
-        #splash-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            pointer-events: none;
-        }
+    /* Hero qismdagi aylanuvchi nurlar */
+    .light-rays {
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        rgba(251, 191, 36, 0.08) 20deg,
+        transparent 40deg,
+        rgba(34, 211, 238, 0.08) 90deg,
+        transparent 120deg,
+        rgba(251, 113, 133, 0.06) 170deg,
+        transparent 210deg,
+        rgba(52, 211, 153, 0.06) 270deg,
+        transparent 360deg
+      );
+      filter: blur(26px);
+    }
 
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #071022;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1e3a6e;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #eab308;
-        }
-    </style>
+    /* Salyutlar canvas */
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Ochilish animatsiyasi */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-navy-950 text-slate-100 selection:bg-gold-400 selection:text-navy-950">
+<body class="selection:bg-amber-400/30 selection:text-amber-200">
 
-    <!-- ===================================================================== -->
-    <!-- 1. BAYRAMONA KIRISH EKRANI (2027-YIL TABRIGI + SAYTGA KIRISH)       -->
-    <!-- ===================================================================== -->
-    <section id="splash-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 px-4 py-8 overflow-y-auto transition-all duration-700">
-        <canvas id="splash-canvas"></canvas>
+  <!-- Salyut va bokeh effektlari uchun Canvas -->
+  <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
 
-        <!-- Dekorativ nur dog'lari -->
-        <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-blue-500/15 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-gold-500/15 blur-3xl"></div>
+  <!-- Fon nurlari -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0" aria-hidden="true">
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[780px] h-[420px] rounded-full bg-amber-400/10 blur-[120px]"></div>
+    <div class="absolute bottom-0 -right-24 w-[420px] h-[420px] rounded-full bg-cyan-400/10 blur-[120px]"></div>
+  </div>
 
-        <div class="relative z-10 max-w-4xl w-full text-center space-y-6 sm:space-y-8 my-auto">
-            <!-- Yuqori nishon -->
-            <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/10 border border-gold-400/35 text-gold-300 text-xs sm:text-sm font-semibold tracking-wide shadow-lg animate-float-slow">
-                <i class="fa-solid fa-sparkles text-gold-400"></i>
-                <span>32-MAKTAB_OFFICIAL_2027 • YANGI YIL TANTANASI</span>
-                <i class="fa-solid fa-sparkles text-gold-400"></i>
-            </div>
-
-            <!-- 2027 katta bezakli raqam -->
-            <div class="flex items-center justify-center gap-3 sm:gap-6 select-none">
-                <span class="text-5xl sm:text-7xl md:text-8xl font-black text-white/90 drop-shadow-[0_10px_25px_rgba(59,130,246,0.35)]">2</span>
-                <span class="text-5xl sm:text-7xl md:text-8xl font-black text-gold-400 drop-shadow-[0_10px_30px_rgba(250,204,21,0.45)] animate-bounce">0</span>
-                <span class="text-5xl sm:text-7xl md:text-8xl font-black text-white/90 drop-shadow-[0_10px_25px_rgba(59,130,246,0.35)]">2</span>
-                <span class="text-5xl sm:text-7xl md:text-8xl font-black gold-gradient-text drop-shadow-[0_10px_35px_rgba(250,204,21,0.55)]">7</span>
-            </div>
-
-            <!-- Asosiy tabrik matni -->
-            <div class="space-y-3 sm:space-y-4">
-                <h1 id="splash-greeting-text" class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight gold-gradient-text drop-shadow">
-                    Kirib kelayotgan 2027-yil muborak!
-                </h1>
-                <p class="max-w-2xl mx-auto text-sm sm:text-lg text-slate-300 leading-relaxed px-2">
-                    32-maktabning ahil jamoasi, aziz o‘quvchilar va hurmatli ota-onalarni yangi 2027-yil bilan chin qalbimizdan tabriklaymiz! Yangi yil bilimga, zafarlarga va ulkan yutuqlarga boy bo‘lsin!
-                </p>
-            </div>
-
-            <!-- Bayramona mini kartochkalar -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 max-w-3xl mx-auto text-left">
-                <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5 hover:border-gold-400/40 transition">
-                    <div class="w-11 h-11 rounded-xl bg-gold-500/20 border border-gold-400/30 flex items-center justify-center text-gold-300 text-lg shrink-0">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                    </div>
-                    <div>
-                        <div class="text-xs text-slate-400">Maqsad</div>
-                        <div class="text-sm font-bold text-white">Sifatli ta’lim va kamolot</div>
-                    </div>
-                </div>
-
-                <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5 hover:border-gold-400/40 transition">
-                    <div class="w-11 h-11 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-300 text-lg shrink-0">
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <div>
-                        <div class="text-xs text-slate-400">2027-yil shiori</div>
-                        <div class="text-sm font-bold text-white">Yangi marralar sari</div>
-                    </div>
-                </div>
-
-                <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5 hover:border-gold-400/40 transition">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 text-lg shrink-0">
-                        <i class="fa-solid fa-school"></i>
-                    </div>
-                    <div>
-                        <div class="text-xs text-slate-400">Rasmiy portal</div>
-                        <div class="text-sm font-bold text-white">32-maktab_official_2027</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SAYTGA KIRISH TUGMASI -->
-            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <button
-                    id="enter-site-btn"
-                    onclick="enterMainSite()"
-                    class="group relative inline-flex items-center justify-center gap-3 px-9 py-4 sm:px-11 sm:py-5 rounded-2xl bg-gradient-to-r from-gold-400 via-amber-400 to-gold-500 text-navy-950 font-extrabold text-base sm:text-xl tracking-wide shadow-2xl animate-pulse-glow hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
-                >
-                    <i class="fa-solid fa-door-open text-xl transition-transform duration-300 group-hover:translate-x-1"></i>
-                    <span>Saytga kirish</span>
-                    <i class="fa-solid fa-arrow-right text-lg transition-transform duration-300 group-hover:translate-x-1.5"></i>
-                </button>
-            </div>
+  <!-- Navigatsiya paneli -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-darkBg/80 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Logotip -->
+      <a href="#bosh-sahifa" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400/25 to-cyan-400/25 border border-amber-300/40 flex items-center justify-center group-hover:scale-105 transition">
+          <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.6 5.3 5.9.8-4.3 4.2 1 5.9L12 16.4l-5.2 2.8 1-5.9-4.3-4.2 5.9-.8L12 3z" />
+          </svg>
         </div>
+        <div>
+          <span class="text-base sm:text-lg font-extrabold text-white block leading-none">32-maktab</span>
+          <span class="text-[11px] text-amber-300 font-medium">2027 Bayramona Portal</span>
+        </div>
+      </a>
+
+      <!-- Desktop menyu -->
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium">
+        <a href="#bosh-sahifa" class="px-3.5 py-2 rounded-xl text-amber-300 hover:bg-white/5 transition">Bosh sahifa</a>
+        <a href="#maktab-haqida" class="px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition">Maktab haqida</a>
+        <a href="#videolar" class="px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition">Videolar</a>
+        <a href="#muallif" class="px-3.5 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition">Muallif &amp; Aloqa</a>
+      </nav>
+
+      <!-- Tugmalar -->
+      <div class="flex items-center gap-2">
+        <button id="openAdminBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold glass text-cyan-200 border border-cyan-400/40 hover:border-amber-300 transition cursor-pointer">
+          ⚙️ Admin panel
+        </button>
+        <button id="fireworkBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-400 to-cyan-300 text-slate-950 hover:brightness-110 transition cursor-pointer">
+          🎆 Salyutlar
+        </button>
+        <button id="mobileMenuBtn" type="button" class="md:hidden p-2 rounded-xl bg-white/5 border border-white/10 text-white" aria-label="Menyu">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobil menyu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-white/10 px-4 py-3 space-y-1 bg-darkBg/95">
+      <a href="#bosh-sahifa" class="mobile-link block px-3 py-2 rounded-xl text-sm text-amber-300 hover:bg-white/5">Bosh sahifa</a>
+      <a href="#maktab-haqida" class="mobile-link block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/5">Maktab haqida</a>
+      <a href="#videolar" class="mobile-link block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/5">Ochiq videolar</a>
+      <a href="#muallif" class="mobile-link block px-3 py-2 rounded-xl text-sm text-slate-200 hover:bg-white/5">Muallif &amp; Aloqa</a>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+
+    <!-- 1. HERO / BAYRAMONA TABRIK BO‘LIMI -->
+    <section id="bosh-sahifa" class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8 overflow-hidden">
+      <div class="pointer-events-none absolute top-1/2 left-1/2 w-[820px] h-[820px] rounded-full light-rays animate-spinSlow opacity-80" aria-hidden="true"></div>
+
+      <div class="max-w-5xl mx-auto text-center relative z-10">
+        <div class="fade-up inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass border border-amber-400/35 text-xs sm:text-sm font-medium text-amber-200 mb-6">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+          <span>32-maktab bayramona portali • 2027</span>
+        </div>
+
+        <h1 class="fade-up text-4xl sm:text-6xl font-black tracking-tight leading-tight">
+          <span class="festive-text">Kirib kelayotgan 2027-yil muborak bo‘lsin!</span>
+        </h1>
+
+        <p class="fade-up mt-6 text-base sm:text-xl text-slate-200/90 max-w-2xl mx-auto leading-relaxed">
+          Aziz o‘quvchilar, fidoyi ustozlar va qadrli ota-onalar! Yangi 2027-yil barchamizga
+          <span class="text-amber-300 font-semibold">sihat-salomatlik, baxt-saodat</span> va
+          <span class="text-cyan-300 font-semibold">ulkan yutuqlar</span> olib kelsin!
+        </p>
+
+        <div class="fade-up mt-9 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <a href="#videolar" class="px-6 py-3.5 rounded-2xl text-sm sm:text-base font-bold bg-gradient-to-r from-amber-400 to-cyan-300 text-slate-950 shadow-lg shadow-amber-400/20 hover:scale-105 transition">
+            🎬 Videolarni ko‘rish
+          </a>
+          <button id="bigSalvoBtn" type="button" class="px-6 py-3.5 rounded-2xl text-sm sm:text-base font-semibold glass text-amber-200 border border-amber-400/40 hover:border-cyan-300 transition cursor-pointer">
+            Katta salyut otilishi 🎆
+          </button>
+        </div>
+      </div>
     </section>
 
-    <!-- ===================================================================== -->
-    <!-- 2. ASOSIY KATTA MAKTAB PORTALI                                       -->
-    <!-- ===================================================================== -->
-    <div id="main-site" class="min-h-screen flex flex-col">
-
-        <!-- Yuqori Navigatsiya Paneli -->
-        <header class="sticky top-0 z-40 bg-navy-950/85 backdrop-blur-xl border-b border-white/10">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
-                    <!-- Brend nomi -->
-                    <a href="#hero" class="flex items-center gap-3 min-w-0">
-                        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-gold-400 to-amber-600 flex items-center justify-center text-navy-950 font-black text-base sm:text-lg shadow-lg shrink-0">
-                            32
-                        </div>
-                        <div class="truncate">
-                            <div class="font-extrabold text-sm sm:text-base text-white tracking-tight truncate">
-                                32-maktab_official_2027
-                            </div>
-                            <div class="text-[11px] text-gold-300/90 font-medium truncate">
-                                Rasmiy Elektron Portal
-                            </div>
-                        </div>
-                    </a>
-
-                    <!-- Desktop menyu -->
-                    <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-300">
-                        <a href="#hero" class="hover:text-gold-400 transition">Bosh sahifa</a>
-                        <a href="#news" class="hover:text-gold-400 transition">Yangiliklar</a>
-                        <a href="#gallery" class="hover:text-gold-400 transition">Galereya</a>
-                        <a href="#schedule" class="hover:text-gold-400 transition">Dars jadvali</a>
-                        <a href="#events" class="hover:text-gold-400 transition">Tadbirlar</a>
-                        <a href="#contact" class="hover:text-gold-400 transition">Aloqa</a>
-                    </nav>
-
-                    <!-- O'ng taraf tugmalari -->
-                    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                        <button
-                            onclick="showSplashAgain()"
-                            title="2027-yil tabrigini qayta ko‘rish"
-                            class="px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-gold-300 text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition cursor-pointer"
-                        >
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
-                            <span class="hidden sm:inline">2027 Tabrik</span>
-                        </button>
-
-                        <button
-                            onclick="openAdminModal()"
-                            class="px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 hover:from-gold-300 hover:to-amber-400 text-navy-950 text-xs sm:text-sm font-extrabold flex items-center gap-2 shadow-lg transition cursor-pointer"
-                        >
-                            <i class="fa-solid fa-user-shield"></i>
-                            <span>Admin panel</span>
-                        </button>
-
-                        <button
-                            id="mobile-menu-btn"
-                            onclick="toggleMobileMenu()"
-                            class="lg:hidden p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white cursor-pointer"
-                            aria-label="Menyuni ochish"
-                        >
-                            <i class="fa-solid fa-bars text-base"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Mobil menyu -->
-                <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-white/10 space-y-1 text-sm font-semibold">
-                    <a href="#hero" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200">Bosh sahifa</a>
-                    <a href="#news" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200">Yangiliklar va e'lonlar</a>
-                    <a href="#gallery" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200">Foto va video galereya</a>
-                    <a href="#schedule" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200">Namunaviy dars jadvali</a>
-                    <a href="#events" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200">Tadbirlar</a>
-                    <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl hover:bg-white/5 text-slate-200">Aloqa</a>
-                </div>
-            </div>
-        </header>
-
-        <!-- HERO BO'LIMI -->
-        <section id="hero" class="relative py-14 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
-            <div class="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 w-[680px] h-[340px] bg-blue-600/15 blur-3xl rounded-full"></div>
-
-            <div class="relative max-w-7xl mx-auto">
-                <div class="glass-card rounded-[2rem] p-6 sm:p-10 lg:p-14 border border-white/10 shadow-2xl">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                        <!-- Chap ustun -->
-                        <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left">
-                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-500/15 border border-gold-400/30 text-gold-300 text-xs sm:text-sm font-semibold">
-                                <i class="fa-solid fa-calendar-star"></i>
-                                <span>Kirib kelayotgan 2027-yil muborak!</span>
-                            </div>
-
-                            <h2 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1] text-white">
-                                32-maktabning <span class="gold-gradient-text">2027-yil</span> rasmiy veb-portali
-                            </h2>
-
-                            <p class="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                                Maktab hayotidagi eng muhim yangiliklar, e’lonlar, foto va video lavhalar, dars jadvallari hamda bayram tadbirlarini yagona zamonaviy platformada kuzatib boring.
-                            </p>
-
-                            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1">
-                                <a href="#news" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-gold-400 to-amber-500 text-navy-950 font-extrabold text-sm sm:text-base shadow-lg hover:scale-[1.02] transition">
-                                    Yangiliklarni ko‘rish
-                                </a>
-                                <button onclick="openAdminModal()" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-sm sm:text-base transition cursor-pointer">
-                                    <i class="fa-solid fa-plus-circle mr-1.5 text-gold-400"></i>
-                                    Ma’lumot joylash (Admin)
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- O'ng ustun: FAQAT 2 TA STATISTIKA KARTOCHKASI (650 va 40+) -->
-                        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 sm:gap-5">
-                            <!-- 1-kartochka: O'quvchilar soni 650 ta -->
-                            <div class="rounded-3xl bg-gradient-to-br from-navy-800/90 to-navy-900/90 border border-blue-400/25 p-6 sm:p-7 flex items-center justify-between gap-4 shadow-xl hover:border-gold-400/40 transition">
-                                <div>
-                                    <div class="text-xs sm:text-sm uppercase tracking-wider text-blue-300 font-semibold">
-                                        O‘quvchilar soni
-                                    </div>
-                                    <div class="mt-2 flex items-baseline gap-1.5">
-                                        <span id="stat-students" data-target="650" class="text-4xl sm:text-5xl font-black text-white">650</span>
-                                        <span class="text-lg sm:text-xl font-bold text-gold-400">ta</span>
-                                    </div>
-                                    <p class="text-xs text-slate-400 mt-1.5">32-maktab o‘quvchilari</p>
-                                </div>
-                                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-300 text-2xl sm:text-3xl shrink-0">
-                                    <i class="fa-solid fa-users"></i>
-                                </div>
-                            </div>
-
-                            <!-- 2-kartochka: Malakali ustozlar 40 dan ortiq -->
-                            <div class="rounded-3xl bg-gradient-to-br from-navy-800/90 to-navy-900/90 border border-gold-400/25 p-6 sm:p-7 flex items-center justify-between gap-4 shadow-xl hover:border-gold-400/40 transition">
-                                <div>
-                                    <div class="text-xs sm:text-sm uppercase tracking-wider text-gold-300 font-semibold">
-                                        Malakali ustozlar
-                                    </div>
-                                    <div class="mt-2 flex items-baseline gap-1.5">
-                                        <span id="stat-teachers" data-target="40" class="text-4xl sm:text-5xl font-black text-white">40</span>
-                                        <span class="text-sm sm:text-base font-bold text-gold-400">dan ortiq</span>
-                                    </div>
-                                    <p class="text-xs text-slate-400 mt-1.5">Tajribali pedagog jamoa</p>
-                                </div>
-                                <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gold-500/20 border border-gold-400/30 flex items-center justify-center text-gold-300 text-2xl sm:text-3xl shrink-0">
-                                    <i class="fa-solid fa-chalkboard-user"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- YANGILIKLAR VA E'LONLAR BO'LIMI -->
-        <section id="news" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-7xl mx-auto space-y-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Axborot markazi</span>
-                        <h3 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Yangiliklar va e’lonlar</h3>
-                    </div>
-                    <button onclick="openAdminModal('news')" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-semibold text-gold-300 transition cursor-pointer">
-                        <i class="fa-solid fa-pen-to-square mr-1.5"></i>Yangilik qo‘shish
-                    </button>
-                </div>
-
-                <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-            </div>
-        </section>
-
-        <!-- FOTO VA VIDEO GALEREYA BO'LIMI -->
-        <section id="gallery" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-navy-900/40 border-y border-white/5">
-            <div class="max-w-7xl mx-auto space-y-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Media kutubxona</span>
-                        <h3 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Foto va video galereya</h3>
-                    </div>
-                    <button onclick="openAdminModal('gallery')" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-semibold text-gold-300 transition cursor-pointer">
-                        <i class="fa-solid fa-photo-film mr-1.5"></i>Rasm / video qo‘shish
-                    </button>
-                </div>
-
-                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-            </div>
-        </section>
-
-        <!-- NAMUNAVIY DARS JADVALI BO'LIMI -->
-        <section id="schedule" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-7xl mx-auto space-y-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-gold-400">O‘quv jarayoni</span>
-                        <h3 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Namunaviy dars jadvali</h3>
-                    </div>
-                    <button onclick="openAdminModal('schedule')" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-semibold text-gold-300 transition cursor-pointer">
-                        <i class="fa-solid fa-table-cells mr-1.5"></i>Jadval qo‘shish
-                    </button>
-                </div>
-
-                <div id="schedule-container" class="glass-card rounded-3xl overflow-hidden border border-white/10"></div>
-            </div>
-        </section>
-
-        <!-- TADBIRLAR BO'LIMI -->
-        <section id="events" class="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-navy-900/40 border-y border-white/5">
-            <div class="max-w-7xl mx-auto space-y-8">
-                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Maktab hayoti</span>
-                        <h3 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Tadbirlar</h3>
-                    </div>
-                    <button onclick="openAdminModal('events')" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-semibold text-gold-300 transition cursor-pointer">
-                        <i class="fa-solid fa-calendar-plus mr-1.5"></i>Tadbir qo‘shish
-                    </button>
-                </div>
-
-                <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-            </div>
-        </section>
-
-        <!-- ALOQA BO'LIMI -->
-        <section id="contact" class="py-14 sm:py-20 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-7xl mx-auto">
-                <div class="glass-card rounded-[2rem] p-6 sm:p-10 lg:p-12 border border-white/10">
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                        <div class="lg:col-span-7 space-y-4">
-                            <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Bog‘lanish</span>
-                            <h3 class="text-2xl sm:text-4xl font-extrabold text-white">32-maktab bilan aloqa</h3>
-                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                                Rasmiy kanalimiz va ijtimoiy tarmoq sahifamiz orqali maktab yangiliklari hamda murojaatlar bilan bog‘lanishingiz mumkin.
-                            </p>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                                <!-- Telegram -->
-                                <a
-                                    href="https://t.me/maktab032"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="group rounded-2xl bg-navy-900/80 hover:bg-blue-500/15 border border-white/10 hover:border-blue-400/50 p-4 flex items-center gap-4 transition"
-                                >
-                                    <div class="w-12 h-12 rounded-2xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition">
-                                        <i class="fa-brands fa-telegram"></i>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <div class="text-xs text-slate-400">Telegram kanal</div>
-                                        <div class="text-sm font-bold text-white truncate group-hover:text-blue-300 transition">
-                                            t.me/maktab032
-                                        </div>
-                                    </div>
-                                </a>
-
-                                <!-- Instagram -->
-                                <a
-                                    href="https://instagram.com/moxirjanovv_63"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class="group rounded-2xl bg-navy-900/80 hover:bg-pink-500/15 border border-white/10 hover:border-pink-400/50 p-4 flex items-center gap-4 transition"
-                                >
-                                    <div class="w-12 h-12 rounded-2xl bg-pink-500/20 text-pink-400 flex items-center justify-center text-2xl shrink-0 group-hover:scale-105 transition">
-                                        <i class="fa-brands fa-instagram"></i>
-                                    </div>
-                                    <div class="min-w-0">
-                                        <div class="text-xs text-slate-400">Instagram akkaunt</div>
-                                        <div class="text-sm font-bold text-white truncate group-hover:text-pink-300 transition">
-                                            @moxirjanovv_63
-                                        </div>
-                                    </div>
-                                </a>
-                            </div>
-                        </div>
-
-                        <!-- Mualliflik kartochkasi -->
-                        <div class="lg:col-span-5">
-                            <div class="rounded-3xl bg-gradient-to-br from-navy-800/90 to-navy-950/90 border border-gold-400/25 p-6 sm:p-8 space-y-4 shadow-xl">
-                                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/15 text-gold-300 text-xs font-semibold">
-                                    <i class="fa-solid fa-code"></i>
-                                    <span>Mualliflik huquqi</span>
-                                </div>
-                                <div>
-                                    <div class="text-xs text-slate-400">Sayt muallifi</div>
-                                    <div class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">
-                                        Uchqunbek Moxirjonov
-                                    </div>
-                                </div>
-                                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                    Ushbu rasmiy portal <span class="text-gold-300 font-semibold">32-maktab_official_2027</span> loyihasi uchun maxsus ishlab chiqilgan.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FOOTER -->
-        <footer class="mt-auto border-t border-white/10 bg-navy-950 py-8 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-xs sm:text-sm text-slate-400">
-                <div>
-                    © 2027 <span class="text-white font-semibold">32-maktab_official_2027</span>. Barcha huquqlar himoyalangan.
-                </div>
-                <div class="text-gold-300/90 font-medium">
-                    Sayt muallifi: <span class="text-white font-bold">Uchqunbek Moxirjonov</span>
-                </div>
-            </div>
-        </footer>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- 3. ADMIN PANEL MODALI                                                 -->
-    <!-- ===================================================================== -->
-    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
-        <div class="glass-card w-full max-w-5xl rounded-3xl border border-white/15 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
-
-            <!-- Modal sarlavhasi -->
-            <div class="flex items-center justify-between px-5 sm:px-7 py-4 border-b border-white/10 bg-navy-900/90 shrink-0">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-gold-500/20 border border-gold-400/40 flex items-center justify-center text-gold-400">
-                        <i class="fa-solid fa-user-shield text-lg"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base sm:text-lg font-extrabold text-white">32-maktab_official_2027 — Admin Panel</h3>
-                        <p class="text-[11px] sm:text-xs text-slate-400">Sayt ma’lumotlarini boshqarish va joylashtirish</p>
-                    </div>
-                </div>
-                <button onclick="closeAdminModal()" class="w-10 h-10 rounded-xl bg-white/5 hover:bg-rose-500/20 text-slate-300 hover:text-rose-300 flex items-center justify-center transition cursor-pointer">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
-            </div>
-
-            <!-- Kirish formasi -->
-            <div id="admin-login-view" class="p-6 sm:p-10 flex items-center justify-center overflow-y-auto">
-                <form onsubmit="handleAdminLogin(event)" class="w-full max-w-md space-y-5 bg-navy-900/80 border border-white/10 rounded-3xl p-6 sm:p-8 shadow-xl">
-                    <div class="text-center space-y-1.5">
-                        <div class="w-14 h-14 mx-auto rounded-2xl bg-gold-500/20 border border-gold-400/30 flex items-center justify-center text-gold-400 text-2xl">
-                            <i class="fa-solid fa-lock"></i>
-                        </div>
-                        <h4 class="text-xl font-extrabold text-white">Admin kirish</h4>
-                        <p class="text-xs text-slate-400">Boshqaruv paneliga kirish uchun login va parolni kiriting</p>
-                    </div>
-
-                    <div class="space-y-1.5">
-                        <label class="block text-xs font-semibold text-slate-300">Login</label>
-                        <input id="admin-login-input" type="text" required placeholder="admin" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/15 focus:border-gold-400 outline-none text-sm text-white" />
-                    </div>
-
-                    <div class="space-y-1.5">
-                        <label class="block text-xs font-semibold text-slate-300">Parol</label>
-                        <input id="admin-password-input" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/15 focus:border-gold-400 outline-none text-sm text-white" />
-                    </div>
-
-                    <p id="admin-login-error" class="hidden text-xs text-rose-400 font-semibold bg-rose-500/10 border border-rose-500/30 rounded-xl px-3.5 py-2.5">
-                        Login yoki parol noto‘g‘ri!
-                    </p>
-
-                    <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-400 to-amber-500 text-navy-950 font-extrabold text-sm shadow-lg hover:brightness-105 transition cursor-pointer">
-                        Panelga kirish
-                    </button>
-                </form>
-            </div>
-
-            <!-- Admin boshqaruv qismi -->
-            <div id="admin-dashboard-view" class="hidden flex-1 flex-col overflow-hidden">
-                <!-- Yuqori holat va tablar -->
-                <div class="px-5 sm:px-7 py-3.5 bg-navy-950/60 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 shrink-0">
-                    <div class="flex flex-wrap items-center gap-2">
-                        <button data-admin-tab="news" onclick="switchAdminTab('news')" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-400 text-navy-950 cursor-pointer">
-                            Yangiliklar
-                        </button>
-                        <button data-admin-tab="gallery" onclick="switchAdminTab('gallery')" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
-                            Foto / Video
-                        </button>
-                        <button data-admin-tab="schedule" onclick="switchAdminTab('schedule')" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
-                            Dars jadvali
-                        </button>
-                        <button data-admin-tab="events" onclick="switchAdminTab('events')" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
-                            Tadbirlar
-                        </button>
-                        <button data-admin-tab="settings" onclick="switchAdminTab('settings')" class="admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer">
-                            Sozlamalar
-                        </button>
-                    </div>
-
-                    <div class="flex items-center gap-2">
-                        <span id="cloud-status-badge" class="px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold">
-                            <i class="fa-solid fa-cloud-arrow-up mr-1"></i>Tekshirilmoqda...
-                        </span>
-                        <button onclick="clearAllUserData()" class="px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 text-xs font-bold transition cursor-pointer">
-                            Hammasini tozalash
-                        </button>
-                        <button onclick="handleAdminLogout()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-bold transition cursor-pointer">
-                            Chiqish
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Tab kontentlari -->
-                <div class="p-5 sm:p-7 overflow-y-auto space-y-6 flex-1">
-
-                    <!-- 1. YANGILIKLAR TABI -->
-                    <div id="admin-tab-news" class="admin-tab-panel space-y-6">
-                        <form onsubmit="saveNewsItem(event)" class="rounded-2xl bg-navy-900/80 border border-white/10 p-5 space-y-4">
-                            <input type="hidden" id="news-edit-id" />
-                            <h4 id="news-form-title" class="text-base font-extrabold text-white">Yangi yangilik yoki e’lon qo‘shish</h4>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1">Sarlavha *</label>
-                                    <input id="news-title-input" type="text" required placeholder="Masalan: Yangi o‘quv yili e’loni" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400" />
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1">Sana</label>
-                                    <input id="news-date-input" type="text" placeholder="Masalan: 2027-yil 10-yanvar" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400" />
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1">Matn *</label>
-                                <textarea id="news-body-input" rows="3" required placeholder="Yangilik yoki e’lon matnini yozing..." class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400"></textarea>
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-3">
-                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-navy-950 font-extrabold text-xs sm:text-sm cursor-pointer">
-                                    Saqlash
-                                </button>
-                                <button type="button" onclick="resetNewsForm()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-semibold text-xs sm:text-sm cursor-pointer">
-                                    Tozalash
-                                </button>
-                            </div>
-                        </form>
-
-                        <div id="admin-news-list" class="space-y-3"></div>
-                    </div>
-
-                    <!-- 2. FOTO / VIDEO GALEREYA TABI -->
-                    <div id="admin-tab-gallery" class="admin-tab-panel hidden space-y-6">
-                        <form onsubmit="saveGalleryItem(event)" class="rounded-2xl bg-navy-900/80 border border-white/10 p-5 space-y-4">
-                            <input type="hidden" id="gallery-edit-id" />
-                            <h4 id="gallery-form-title" class="text-base font-extrabold text-white">Galereyaga rasm yoki video qo‘shish</h4>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1">Nomi *</label>
-                                    <input id="gallery-title-input" type="text" required placeholder="Masalan: Bayram lavhasi" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400" />
-                                </div>
-
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1">Turi</label>
-                                    <select id="gallery-type-input" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400">
-                                        <option value="image">Rasm</option>
-                                        <option value="video-url">Video</option>
-                                    </select>
-                                </div>
-
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1">Manba usuli</label>
-                                    <select id="gallery-input-mode" onchange="toggleGalleryInputMode()" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400">
-                                        <option value="url">Havola (URL / YouTube / MP4)</option>
-                                        <option value="file">Qurilmadan fayl yuklash</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div id="gallery-url-wrapper">
-                                <label class="block text-xs font-semibold text-slate-300 mb-1">Rasm yoki video URL manzili</label>
-                                <input id="gallery-url-input" type="url" placeholder="https://www.youtube.com/watch?v=... yoki https://.../video.mp4" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400" />
-                            </div>
-
-                            <div id="gallery-file-wrapper" class="hidden">
-                                <label class="block text-xs font-semibold text-slate-300 mb-1">Rasm yoki video fayl tanlang (Supabase Storage)</label>
-                                <input id="gallery-file-input" type="file" accept="image/*,video/mp4,video/webm,video/quicktime" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-slate-300 file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-gold-400 file:text-navy-950 file:font-bold file:text-xs" />
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1">Qisqacha izoh</label>
-                                <input id="gallery-caption-input" type="text" placeholder="Ixtiyoriy izoh..." class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400" />
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-3">
-                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-navy-950 font-extrabold text-xs sm:text-sm cursor-pointer">
-                                    Saqlash
-                                </button>
-                                <button type="button" onclick="resetGalleryForm()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-semibold text-xs sm:text-sm cursor-pointer">
-                                    Tozalash
-                                </button>
-                            </div>
-                        </form>
-
-                        <div id="admin-gallery-list" class="space-y-3"></div>
-                    </div>
-
-                    <!-- 3. DARS JADVALI TABI -->
-                    <div id="admin-tab-schedule" class="admin-tab-panel hidden space-y-6">
-                        <form onsubmit="saveScheduleItem(event)" class="rounded-2xl bg-navy-900/80 border border-white/10 p-5 space-y-4">
-                            <input type="hidden" id="schedule-edit-id" />
-                            <h4 id="schedule-form-title" class="text-base font-extrabold text-white">Dars jadvaliga qator qo‘shish</h4>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1">Sinf *</label>
-                                    <input id="schedule-class-input" type="text" required placeholder="Masalan: 9-A sinf" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400" />
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1">Hafta kuni *</label>
-                                    <input id="schedule-day-input" type="text" required placeholder="Masalan: Dushanba" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400" />
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1">Vaqti *</label>
-                                    <input id="schedule-time-input" type="text" required placeholder="Masalan: 08:30 - 09:15" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400" />
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1">Fan *</label>
-                                    <input id="schedule-subject-input" type="text" required placeholder="Masalan: Matematika" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400" />
-                                </div>
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-3">
-                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-navy-950 font-extrabold text-xs sm:text-sm cursor-pointer">
-                                    Saqlash
-                                </button>
-                                <button type="button" onclick="resetScheduleForm()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-semibold text-xs sm:text-sm cursor-pointer">
-                                    Tozalash
-                                </button>
-                            </div>
-                        </form>
-
-                        <div id="admin-schedule-list" class="space-y-3"></div>
-                    </div>
-
-                    <!-- 4. TADBIRLAR TABI -->
-                    <div id="admin-tab-events" class="admin-tab-panel hidden space-y-6">
-                        <form onsubmit="saveEventItem(event)" class="rounded-2xl bg-navy-900/80 border border-white/10 p-5 space-y-4">
-                            <input type="hidden" id="event-edit-id" />
-                            <h4 id="event-form-title" class="text-base font-extrabold text-white">Yangi tadbir qo‘shish</h4>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1">Tadbir nomi *</label>
-                                    <input id="event-title-input" type="text" required placeholder="Masalan: Yangi yil kechasi" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400" />
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1">Sana / vaqt</label>
-                                    <input id="event-date-input" type="text" placeholder="Masalan: 28-dekabr, 14:00" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400" />
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1">Joy</label>
-                                    <input id="event-location-input" type="text" placeholder="Masalan: Majlislar zali" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400" />
-                                </div>
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1">Tavsif</label>
-                                <textarea id="event-desc-input" rows="2" placeholder="Tadbir haqida qisqacha ma'lumot..." class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400"></textarea>
-                            </div>
-
-                            <div class="flex flex-wrap items-center gap-3">
-                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-navy-950 font-extrabold text-xs sm:text-sm cursor-pointer">
-                                    Saqlash
-                                </button>
-                                <button type="button" onclick="resetEventForm()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 font-semibold text-xs sm:text-sm cursor-pointer">
-                                    Tozalash
-                                </button>
-                            </div>
-                        </form>
-
-                        <div id="admin-events-list" class="space-y-3"></div>
-                    </div>
-
-                    <!-- 5. SOZLAMALAR TABI -->
-                    <div id="admin-tab-settings" class="admin-tab-panel hidden">
-                        <form onsubmit="saveSiteSettings(event)" class="rounded-2xl bg-navy-900/80 border border-white/10 p-5 space-y-4 max-w-2xl">
-                            <h4 class="text-base font-extrabold text-white">Kirish tabrigi va statistika sozlamalari</h4>
-
-                            <div>
-                                <label class="block text-xs font-semibold text-slate-300 mb-1">Kirish ekranidagi tabrik matni</label>
-                                <input id="setting-greeting-input" type="text" required class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400" />
-                            </div>
-
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1">O‘quvchilar soni</label>
-                                    <input id="setting-students-input" type="number" min="0" required class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400" />
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold text-slate-300 mb-1">Malakali ustozlar soni (40+)</label>
-                                    <input id="setting-teachers-input" type="number" min="0" required class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-sm text-white outline-none focus:border-gold-400" />
-                                </div>
-                            </div>
-
-                            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-300 text-navy-950 font-extrabold text-xs sm:text-sm cursor-pointer">
-                                Sozlamalarni saqlash
-                            </button>
-                        </form>
-                    </div>
-
-                </div>
-            </div>
+    <!-- 2. MAKTAB HAQIDA & KO‘RSATKICHLAR -->
+    <section id="maktab-haqida" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-white/10">
+      <div class="max-w-7xl mx-auto">
+        <div class="fade-up max-w-3xl mb-10">
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-300">32-maktab</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">
+            Zamonaviy bilim va tarbiya maskani
+          </h2>
+          <p class="mt-3 text-slate-300 text-sm sm:text-base leading-relaxed">
+            Bizning maqsadimiz — maktabimizni butun dunyoga tanitish. Quyida maktabimizning asosiy ko‘rsatkichlari bilan tanishishingiz mumkin.
+          </p>
         </div>
-    </div>
 
-    <!-- ===================================================================== -->
-    <!-- 4. LIGHTBOX MODAL (RASM VA VIDEONI KATTALASHTIRIB KO'RISH)          -->
-    <!-- ===================================================================== -->
-    <div id="lightbox-modal" onclick="if(event.target === this) closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
-        <div class="w-full max-w-4xl rounded-3xl bg-navy-900 border border-white/15 overflow-hidden shadow-2xl">
-            <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
-                <h4 id="lightbox-title" class="text-sm sm:text-base font-bold text-white truncate pr-4"></h4>
-                <button onclick="closeLightbox()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- O'quvchilar -->
+          <div class="fade-up glass glass-hover rounded-3xl p-6 border border-amber-400/25">
+            <div class="text-xs font-semibold uppercase tracking-wider text-amber-300">O‘quvchilar soni</div>
+            <div id="statStudents" class="text-3xl sm:text-4xl font-black text-white mt-2">700 ga yaqin</div>
+            <p class="text-xs text-slate-400 mt-1.5">32-maktabning bilimli yoshlari</p>
+          </div>
+
+          <!-- Ustozlar -->
+          <div class="fade-up glass glass-hover rounded-3xl p-6 border border-cyan-400/25">
+            <div class="text-xs font-semibold uppercase tracking-wider text-cyan-300">Malakali ustozlar</div>
+            <div id="statTeachers" class="text-3xl sm:text-4xl font-black text-white mt-2">50 ga yaqin</div>
+            <p class="text-xs text-slate-400 mt-1.5">Tajribali pedagoglar jamoasi</p>
+          </div>
+
+          <!-- Milliy sertifikatlar -->
+          <div class="fade-up glass glass-hover rounded-3xl p-6 border border-emerald-400/30">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Milliy sertifikatlar soni</span>
+              <button id="quickEditBtn" type="button" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-emerald-400/15 text-emerald-200 border border-emerald-400/30 hover:bg-emerald-400/25 cursor-pointer">
+                Tahrirlash
+              </button>
             </div>
-            <div id="lightbox-content" class="bg-black flex items-center justify-center"></div>
+            <div id="statCerts" class="text-3xl sm:text-4xl font-black text-amber-300 mt-2">45+</div>
+            <p id="statCertsNote" class="text-xs text-slate-400 mt-1.5">Bizning maktabda milliy sertifikatlar soni</p>
+          </div>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <!-- ===================================================================== -->
-    <!-- 5. XABARNOMA (TOAST)                                                 -->
-    <!-- ===================================================================== -->
-    <div id="toast-box" class="fixed bottom-5 right-5 z-[60] pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
-        <div id="toast-inner" class="px-4 py-3 rounded-2xl bg-navy-800 border border-gold-400/40 text-white text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2.5">
-            <i id="toast-icon" class="fa-solid fa-circle-check text-gold-400"></i>
-            <span id="toast-message"></span>
+    <!-- 3. HAMMAGA OCHIQ VIDEOLAR BO‘LIMI -->
+    <section id="videolar" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white/[0.015] border-y border-white/10">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-300">Hammaga ko‘rinadigan</span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white mt-1">Ochiq videolar bo‘limi</h2>
+            <p class="text-sm text-slate-400 mt-1">Barcha MP4/WebM va YouTube videolar hamma uchun ochiq ko‘rinishda ishlaydi.</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="videoCountBadge" class="px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">
+              Jami: 2 ta video
+            </span>
+            <button id="addVideoOpenBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-400 to-amber-300 text-slate-950 hover:brightness-110 transition cursor-pointer">
+              + Video qo‘shish
+            </button>
+          </div>
         </div>
+
+        <!-- Videolar setkasi -->
+        <div id="videosGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- JavaScript orqali to'ldiriladi -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MUALLIF, MAQSAD VA IJTIMOIY TARMOQLAR -->
+    <section id="muallif" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8">
+      <div class="max-w-7xl mx-auto">
+        <div class="fade-up glass rounded-3xl p-6 sm:p-10 border border-amber-400/25 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-3">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 text-amber-300 text-xs font-bold uppercase">
+              Sayt muallifi
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+              <span class="festive-text">Uchqunbek Moxirjanov</span>
+            </h2>
+            <p class="text-base sm:text-lg text-slate-200 font-medium">
+              Bizning maqsadimiz — maktabimizni butun dunyoga tanitish.
+            </p>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3">
+            <a href="https://t.me/maktab032" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-cyan-400/10 border border-cyan-400/30 hover:bg-cyan-400/20 transition">
+              <div>
+                <span class="text-xs text-cyan-300 font-semibold block">Rasmiy Telegram kanal</span>
+                <span class="text-base font-bold text-white">@maktab032</span>
+              </div>
+              <span class="text-cyan-300 text-lg">→</span>
+            </a>
+
+            <a href="https://www.instagram.com/moxirjanovv_63/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-amber-400/10 border border-amber-400/30 hover:bg-amber-400/20 transition">
+              <div>
+                <span class="text-xs text-amber-300 font-semibold block">Instagram akkaunt</span>
+                <span class="text-base font-bold text-white">@moxirjanovv_63</span>
+              </div>
+              <span class="text-amber-300 text-lg">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 py-8 px-4 text-center text-xs sm:text-sm text-slate-400">
+    <p class="text-white font-semibold">32-maktab • Kirib kelayotgan 2027-yil muborak bo‘lsin!</p>
+    <p class="mt-1">Muallif: <span class="text-amber-300 font-semibold">Uchqunbek Moxirjanov</span></p>
+  </footer>
+
+  <!-- ADMIN PANEL MODALI (Parol: maktab2027) -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md overflow-y-auto p-4 sm:p-6">
+    <div class="max-w-3xl mx-auto my-8 glass rounded-3xl p-5 sm:p-8 border border-amber-400/30">
+      <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase text-amber-300">Boshqaruv tizimi</span>
+          <h3 class="text-xl font-extrabold text-white">32-maktab Admin Panel</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="lockAdminBtn" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-400/15 text-amber-200 border border-amber-400/30 cursor-pointer">
+            🔒 Qulflash
+          </button>
+          <button id="closeAdminBtn" type="button" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <!-- Xabar qutisi -->
+      <div id="adminMsg" class="hidden mb-4 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold border"></div>
+
+      <!-- Parol oynasi -->
+      <form id="loginForm" class="max-w-sm mx-auto space-y-4 py-4">
+        <div class="text-center">
+          <div class="text-3xl mb-2">🔐</div>
+          <p class="text-sm text-slate-300">Admin panelni ochish uchun parolni kiriting.</p>
+        </div>
+        <input id="adminPassInput" type="password" required placeholder="Parolni kiriting" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-amber-400/40 text-sm text-white focus:outline-none focus:border-amber-300" />
+        <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-amber-400 to-cyan-300 text-slate-950 cursor-pointer">
+          Kirish
+        </button>
+      </form>
+
+      <!-- Himoyalangan qism -->
+      <div id="adminContent" class="hidden space-y-6">
+        <!-- Ko'rsatkichlar formasi -->
+        <form id="statsForm" class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4">
+          <h4 class="text-sm font-bold text-amber-300">1. Ko‘rsatkichlar va Milliy sertifikatlar</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">O‘quvchilar soni</label>
+              <input id="inputStudents" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Malakali ustozlar</label>
+              <input id="inputTeachers" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-emerald-300 mb-1">Milliy sertifikatlar</label>
+              <input id="inputCerts" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-emerald-400/40 text-sm text-amber-300 font-bold" />
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-400 text-slate-950 cursor-pointer">
+              Saqlash
+            </button>
+          </div>
+        </form>
+
+        <!-- Video qo'shish formasi -->
+        <form id="videoForm" class="bg-white/[0.03] border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4">
+          <h4 class="text-sm font-bold text-cyan-300">2. Yangi ochiq video qo‘shish</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Sarlavha *</label>
+              <input id="vidTitle" type="text" required placeholder="Masalan: 2027-yil bayrami" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Video havolasi (MP4 / YouTube)</label>
+              <input id="vidUrl" type="text" placeholder="https://youtu.be/... yoki .mp4" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">Qisqa izoh</label>
+            <input id="vidDesc" type="text" placeholder="Video haqida qisqacha ma’lumot" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-cyan-400 to-amber-300 text-slate-950 cursor-pointer">
+              + Video qo‘shish
+            </button>
+          </div>
+        </form>
+
+        <!-- Mavjud videolar -->
+        <div>
+          <h4 class="text-sm font-bold text-white mb-2.5">3. Mavjud videolar ro‘yxati</h4>
+          <div id="adminVideoList" class="space-y-2"></div>
+        </div>
+      </div>
     </div>
+  </div>
 
-    <!-- ===================================================================== -->
-    <!-- 6. ASOSIY JAVASCRIPT LOGIKASI + SUPABASE SYNC                        -->
-    <!-- ===================================================================== -->
-    <script>
-        const { createClient } = window.supabase || {};
+  <!-- JAVASCRIPT -->
+  <script>
+    (function () {
+      'use strict';
 
-        const ORGANIZATION_NAME = "32-maktab_official_2027";
-        const STORAGE_KEY = "maktab32_official_2027_state_v1";
-        const ADMIN_CREDENTIALS = {
-            login: "admin",
-            pass: "2027"
+      const ADMIN_PASS = 'maktab2027';
+      const STATS_KEY = 'maktab32_clean_stats';
+      const VIDEOS_KEY = 'maktab32_clean_videos';
+
+      const defaultStats = {
+        students: '700 ga yaqin',
+        teachers: '50 ga yaqin',
+        certs: '45+'
+      };
+
+      const defaultVideos = [
+        {
+          id: 'v1',
+          title: '32-Maktab | 2027 — Bayramona Kirish',
+          desc: 'Kirib kelayotgan 2027-yil munosabati bilan tayyorlangan ochiq videolavha.',
+          url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4'
+        },
+        {
+          id: 'v2',
+          title: 'Yangi Yil Tadbiri — Sahna Lahzalari',
+          desc: '32-maktab o‘quvchilari va ustozlarining bayram dasturidan lavhalar.',
+          url: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4'
+        }
+      ];
+
+      let stats = { ...defaultStats };
+      let videos = [...defaultVideos];
+      let unlocked = false;
+
+      // Ma'lumotlarni yuklash
+      function loadData() {
+        try {
+          const s = localStorage.getItem(STATS_KEY);
+          if (s) stats = { ...defaultStats, ...JSON.parse(s) };
+          const v = localStorage.getItem(VIDEOS_KEY);
+          if (v) {
+            const parsed = JSON.parse(v);
+            if (Array.isArray(parsed) && parsed.length > 0) videos = parsed;
+          }
+        } catch (e) {}
+      }
+
+      // YouTube havolasini embed formatiga o'tkazish
+      function toYoutubeEmbed(url) {
+        if (!url) return '';
+        const m = url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{6,})/);
+        return m ? `https://www.youtube.com/embed/${m[1]}` : '';
+      }
+
+      // Ko'rsatkichlarni chiqarish
+      function renderStats() {
+        document.getElementById('statStudents').textContent = stats.students;
+        document.getElementById('statTeachers').textContent = stats.teachers;
+        document.getElementById('statCerts').textContent = stats.certs;
+        document.getElementById('inputStudents').value = stats.students;
+        document.getElementById('inputTeachers').value = stats.teachers;
+        document.getElementById('inputCerts').value = stats.certs;
+      }
+
+      // Videolarni chiqarish
+      function renderVideos() {
+        const grid = document.getElementById('videosGrid');
+        const list = document.getElementById('adminVideoList');
+        const badge = document.getElementById('videoCountBadge');
+
+        badge.textContent = `Jami: ${videos.length} ta video`;
+        grid.innerHTML = '';
+        list.innerHTML = '';
+
+        videos.forEach((v, i) => {
+          const yt = toYoutubeEmbed(v.url);
+          const mediaHtml = yt
+            ? `<iframe src="${yt}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+            : `<video src="${v.url}" class="w-full h-full object-cover" controls playsinline preload="metadata"></video>`;
+
+          const card = document.createElement('div');
+          card.className = 'glass glass-hover rounded-3xl p-5 flex flex-col justify-between border border-amber-400/20';
+          card.innerHTML = `
+            <div>
+              <div class="aspect-video w-full rounded-2xl overflow-hidden bg-slate-950 border border-white/10 mb-4">
+                ${mediaHtml}
+              </div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-bold text-amber-300">Video ${String(i + 1).padStart(2, '0')}</span>
+                <span class="text-xs font-semibold text-emerald-300">Hammaga ochiq</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-white">${v.title}</h3>
+              <p class="text-sm text-slate-300 mt-1">${v.desc || ''}</p>
+            </div>
+          `;
+          grid.appendChild(card);
+
+          // Admin ro'yxati
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-950/70 border border-white/10';
+          row.innerHTML = `
+            <span class="text-sm font-semibold text-white truncate">${v.title}</span>
+            <button type="button" class="del-btn px-3 py-1 rounded-lg text-xs font-bold bg-rose-500/20 text-rose-200 border border-rose-400/30 cursor-pointer">
+              O‘chirish
+            </button>
+          `;
+          row.querySelector('.del-btn').addEventListener('click', () => {
+            videos = videos.filter((item) => item.id !== v.id);
+            localStorage.setItem(VIDEOS_KEY, JSON.stringify(videos));
+            renderVideos();
+            showMsg('Video o‘chirildi.', 'info');
+          });
+          list.appendChild(row);
+        });
+      }
+
+      // Admin xabar qutisi
+      function showMsg(text, type = 'ok') {
+        const box = document.getElementById('adminMsg');
+        box.className = 'mb-4 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold border';
+        if (type === 'err') {
+          box.classList.add('bg-rose-500/15', 'border-rose-400/40', 'text-rose-200');
+        } else if (type === 'info') {
+          box.classList.add('bg-cyan-500/15', 'border-cyan-400/40', 'text-cyan-200');
+        } else {
+          box.classList.add('bg-emerald-500/15', 'border-emerald-400/40', 'text-emerald-200');
+        }
+        box.textContent = text;
+      }
+
+      // Admin modal boshqaruvi
+      function initAdmin() {
+        const modal = document.getElementById('adminModal');
+        const loginForm = document.getElementById('loginForm');
+        const content = document.getElementById('adminContent');
+        const lockBtn = document.getElementById('lockAdminBtn');
+
+        const open = () => {
+          modal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+          loginForm.classList.toggle('hidden', unlocked);
+          content.classList.toggle('hidden', !unlocked);
+          lockBtn.classList.toggle('hidden', !unlocked);
         };
 
-        const SUPABASE_CONFIG = {
-            url: "https://czjgrofdkeazlrgfxcjr.supabase.co",
-            anonKey: "sb_publishable_uQQGyNRvaRVRxEpDjjbLHA_DTmF_Dw5",
-            table: "portal_states",
-            bucket: "maktab-media"
+        const close = () => {
+          modal.classList.add('hidden');
+          document.body.style.overflow = '';
         };
 
-        let supabase = null;
-        let isSupabaseReady = false;
-        let isApplyingRemote = false;
-        let realtimeChannel = null;
+        document.getElementById('openAdminBtn').addEventListener('click', open);
+        document.getElementById('quickEditBtn').addEventListener('click', open);
+        document.getElementById('addVideoOpenBtn').addEventListener('click', open);
+        document.getElementById('closeAdminBtn').addEventListener('click', close);
 
-        function createEmptyData() {
-            return {
-                settings: {
-                    greeting: "Kirib kelayotgan 2027-yil muborak!",
-                    students: 650,
-                    teachers: 40
-                },
-                news: [],
-                gallery: [],
-                schedule: [],
-                events: []
-            };
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) close();
+        });
+
+        lockBtn.addEventListener('click', () => {
+          unlocked = false;
+          document.getElementById('adminPassInput').value = '';
+          open();
+          showMsg('Admin panel qulflandi.', 'info');
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const pass = document.getElementById('adminPassInput').value.trim();
+          if (pass === ADMIN_PASS) {
+            unlocked = true;
+            open();
+            showMsg('Xush kelibsiz! Admin panel ochildi.', 'ok');
+          } else {
+            showMsg('Parol noto‘g‘ri!', 'err');
+          }
+        });
+
+        document.getElementById('statsForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          stats.students = document.getElementById('inputStudents').value.trim() || defaultStats.students;
+          stats.teachers = document.getElementById('inputTeachers').value.trim() || defaultStats.teachers;
+          stats.certs = document.getElementById('inputCerts').value.trim() || defaultStats.certs;
+          localStorage.setItem(STATS_KEY, JSON.stringify(stats));
+          renderStats();
+          showMsg('Ko‘rsatkichlar saqlandi!', 'ok');
+        });
+
+        document.getElementById('videoForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const title = document.getElementById('vidTitle').value.trim();
+          const url = document.getElementById('vidUrl').value.trim() || defaultVideos[0].url;
+          const desc = document.getElementById('vidDesc').value.trim();
+          if (!title) return;
+
+          videos.unshift({ id: 'v-' + Date.now(), title, desc, url });
+          localStorage.setItem(VIDEOS_KEY, JSON.stringify(videos));
+          document.getElementById('videoForm').reset();
+          renderVideos();
+          showMsg(`"${title}" qo‘shildi!`, 'ok');
+        });
+      }
+
+      // Mobil menyu
+      function initMobileMenu() {
+        const btn = document.getElementById('mobileMenuBtn');
+        const menu = document.getElementById('mobileMenu');
+        btn.addEventListener('click', () => menu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach((l) => {
+          l.addEventListener('click', () => menu.classList.add('hidden'));
+        });
+      }
+
+      // Ochilish animatsiyasi
+      function initReveal() {
+        const els = document.querySelectorAll('.fade-up');
+        els.forEach((el, idx) => {
+          setTimeout(() => el.classList.add('visible'), 120 * idx);
+        });
+      }
+
+      // Salyutlar (Fireworks Canvas)
+      const canvas = document.getElementById('fireworksCanvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      let sparks = [];
+      let rockets = [];
+      const colors = ['#fbbf24', '#fde68a', '#22d3ee', '#fb7185', '#34d399', '#f8fafc'];
+
+      function resize() {
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w;
+        canvas.height = h;
+      }
+
+      function burst(x, y, count = 40) {
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const speed = Math.random() * 4 + 1.5;
+          sparks.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.6,
+            alpha: 1,
+            color: colors[Math.floor(Math.random() * colors.length)]
+          });
         }
-
-        function normalizeData(parsed) {
-            return {
-                settings: {
-                    greeting: parsed?.settings?.greeting || "Kirib kelayotgan 2027-yil muborak!",
-                    students: Number.isFinite(Number(parsed?.settings?.students)) ? Number(parsed.settings.students) : 650,
-                    teachers: Number.isFinite(Number(parsed?.settings?.teachers)) ? Number(parsed.settings.teachers) : 40
-                },
-                news: Array.isArray(parsed?.news) ? parsed.news : [],
-                gallery: Array.isArray(parsed?.gallery) ? parsed.gallery : [],
-                schedule: Array.isArray(parsed?.schedule) ? parsed.schedule : [],
-                events: Array.isArray(parsed?.events) ? parsed.events : []
-            };
-        }
-
-        function loadLocalFallback() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (!saved) return createEmptyData();
-                return normalizeData(JSON.parse(saved));
-            } catch (e) {
-                return createEmptyData();
-            }
-        }
-
-        let appData = loadLocalFallback();
-        let isAdminLoggedIn = false;
-        let toastTimeout = null;
-
-        function escapeHtml(str) {
-            return String(str ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function escapeAttr(str) {
-            return String(str ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;');
-        }
-
-        function showToast(message, type = "success") {
-            const box = document.getElementById('toast-box');
-            const inner = document.getElementById('toast-inner');
-            const icon = document.getElementById('toast-icon');
-            const msg = document.getElementById('toast-message');
-            if (!box || !msg) return;
-
-            msg.textContent = message;
-            if (type === "error") {
-                inner.className = "px-4 py-3 rounded-2xl bg-rose-950/95 border border-rose-400/50 text-rose-100 text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2.5";
-                icon.className = "fa-solid fa-circle-exclamation text-rose-400";
-            } else {
-                inner.className = "px-4 py-3 rounded-2xl bg-navy-800 border border-gold-400/40 text-white text-xs sm:text-sm font-semibold shadow-2xl flex items-center gap-2.5";
-                icon.className = "fa-solid fa-circle-check text-gold-400";
-            }
-
-            box.classList.remove('opacity-0', 'translate-y-4');
-            box.classList.add('opacity-100', 'translate-y-0');
-
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                box.classList.remove('opacity-100', 'translate-y-0');
-                box.classList.add('opacity-0', 'translate-y-4');
-            }, 3000);
-        }
-
-        function updateCloudBadge(stateText, isConnected) {
-            const badge = document.getElementById('cloud-status-badge');
-            if (!badge) return;
-            badge.className = isConnected
-                ? 'px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold'
-                : 'px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold';
-            badge.innerHTML = `<i class="fa-solid ${isConnected ? 'fa-cloud-check' : 'fa-cloud-arrow-up'} mr-1"></i>${escapeHtml(stateText)}`;
-        }
-
-        async function initCloudSync() {
-            try {
-                const supabaseUrl = (SUPABASE_CONFIG.url || "").trim();
-                const supabaseKey = (SUPABASE_CONFIG.anonKey || "").trim();
-                const tableName = (SUPABASE_CONFIG.table || "portal_states").trim();
-
-                if (!createClient || !supabaseUrl || !supabaseKey) {
-                    updateCloudBadge(`Mahalliy rejim (${ORGANIZATION_NAME})`, false);
-                    return;
-                }
-
-                supabase = createClient(supabaseUrl, supabaseKey);
-                isSupabaseReady = true;
-                updateCloudBadge(`Supabase ulangan (${ORGANIZATION_NAME})`, true);
-
-                const { data: existingRow, error: selectError } = await supabase
-                    .from(tableName)
-                    .select("payload, organization_name")
-                    .eq("organization_name", ORGANIZATION_NAME)
-                    .maybeSingle();
-
-                if (selectError) {
-                    console.warn("Supabase o'qishda ogohlantirish:", selectError.message);
-                }
-
-                if (existingRow && existingRow.payload) {
-                    isApplyingRemote = true;
-                    appData = normalizeData(existingRow.payload);
-                    renderAll();
-                    animateCounters();
-                    isApplyingRemote = false;
-                } else {
-                    const cleanInit = normalizeData(appData);
-                    await supabase
-                        .from(tableName)
-                        .upsert({
-                            organization_name: ORGANIZATION_NAME,
-                            payload: cleanInit,
-                            updated_at: new Date().toISOString()
-                        }, { onConflict: "organization_name" });
-                }
-
-                if (realtimeChannel) {
-                    await supabase.removeChannel(realtimeChannel);
-                }
-
-                realtimeChannel = supabase
-                    .channel(`realtime-${ORGANIZATION_NAME}`)
-                    .on(
-                        "postgres_changes",
-                        {
-                            event: "*",
-                            schema: "public",
-                            table: tableName,
-                            filter: `organization_name=eq.${ORGANIZATION_NAME}`
-                        },
-                        (payload) => {
-                            const nextPayload = payload?.new?.payload;
-                            if (!nextPayload) return;
-                            isApplyingRemote = true;
-                            appData = normalizeData(nextPayload);
-                            renderAll();
-                            animateCounters();
-                            isApplyingRemote = false;
-                        }
-                    )
-                    .subscribe();
-            } catch (err) {
-                console.error("Supabase init error:", err);
-                isSupabaseReady = false;
-                updateCloudBadge(`Mahalliy rejim (${ORGANIZATION_NAME})`, false);
-            }
-        }
-
-        async function saveData() {
-            const cleanData = normalizeData(appData);
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(cleanData));
-            } catch (e) {
-                console.warn("Mahalliy kesh yozilmadi:", e);
-            }
-
-            if (isSupabaseReady && supabase && !isApplyingRemote) {
-                try {
-                    const tableName = (SUPABASE_CONFIG.table || "portal_states").trim();
-                    const { error } = await supabase
-                        .from(tableName)
-                        .upsert({
-                            organization_name: ORGANIZATION_NAME,
-                            payload: cleanData,
-                            updated_at: new Date().toISOString()
-                        }, { onConflict: "organization_name" });
-
-                    if (error) {
-                        throw error;
-                    }
-                } catch (e) {
-                    console.error("Supabase saqlashda xato:", e);
-                    showToast("Supabasega saqlashda xatolik yuz berdi!", "error");
-                }
-            }
-        }
-
-        async function clearAllUserData() {
-            appData = createEmptyData();
-            await saveData();
-            resetNewsForm();
-            resetGalleryForm();
-            resetScheduleForm();
-            resetEventForm();
-            renderAll();
-            animateCounters();
-            showToast("Barcha kiritilgan ma'lumotlar tozalandi!");
-        }
-
-        // ---------- VIDEO URL PARSER (YOUTUBE, VIMEO, DIRECT) ----------
-        function parseVideoEmbedUrl(url) {
-            if (!url) return { kind: 'none', src: '' };
-            const trimmed = url.trim();
-
-            const ytMatch = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-            if (ytMatch && ytMatch[1]) {
-                return { kind: 'iframe', src: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0` };
-            }
-
-            const vimeoMatch = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-            if (vimeoMatch && vimeoMatch[1]) {
-                return { kind: 'iframe', src: `https://player.vimeo.com/video/${vimeoMatch[1]}` };
-            }
-
-            return { kind: 'video', src: trimmed };
-        }
-
-        // ---------- SPLASH SCREEN & CONFETTI / SNOW ANIMATION ----------
-        let splashParticles = [];
-        let splashBursts = [];
-        let splashAnimId = null;
-
-        function initSplashCanvas() {
-            const canvas = document.getElementById('splash-canvas');
-            if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-
-            function resize() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-            resize();
-            window.addEventListener('resize', resize);
-
-            const colors = ['#facc15', '#fde047', '#60a5fa', '#34d399', '#f472b6', '#ffffff'];
-            splashParticles = Array.from({ length: 85 }, () => ({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                r: Math.random() * 3.5 + 1.2,
-                vx: (Math.random() - 0.5) * 0.9,
-                vy: Math.random() * 1.4 + 0.6,
-                alpha: Math.random() * 0.7 + 0.25,
-                color: colors[Math.floor(Math.random() * colors.length)]
-            }));
-
-            function spawnBurst(cx, cy, count = 45) {
-                for (let i = 0; i < count; i++) {
-                    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.25;
-                    const speed = Math.random() * 6 + 2;
-                    splashBursts.push({
-                        x: cx,
-                        y: cy,
-                        vx: Math.cos(angle) * speed,
-                        vy: Math.sin(angle) * speed,
-                        size: Math.random() * 6 + 3,
-                        color: colors[Math.floor(Math.random() * colors.length)],
-                        life: 1,
-                        decay: Math.random() * 0.02 + 0.012
-                    });
-                }
-            }
-
-            window.triggerCelebrationBurst = () => {
-                spawnBurst(canvas.width * 0.5, canvas.height * 0.45, 70);
-                spawnBurst(canvas.width * 0.25, canvas.height * 0.35, 35);
-                spawnBurst(canvas.width * 0.75, canvas.height * 0.35, 35);
-            };
-
-            function loop() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                for (const p of splashParticles) {
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    if (p.y > canvas.height + 10) {
-                        p.y = -10;
-                        p.x = Math.random() * canvas.width;
-                    }
-                    if (p.x < -10) p.x = canvas.width + 10;
-                    if (p.x > canvas.width + 10) p.x = -10;
-
-                    ctx.save();
-                    ctx.globalAlpha = p.alpha;
-                    ctx.fillStyle = p.color;
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.restore();
-                }
-
-                for (let i = splashBursts.length - 1; i >= 0; i--) {
-                    const b = splashBursts[i];
-                    b.x += b.vx;
-                    b.y += b.vy;
-                    b.vy += 0.12;
-                    b.life -= b.decay;
-
-                    if (b.life <= 0) {
-                        splashBursts.splice(i, 1);
-                        continue;
-                    }
-
-                    ctx.save();
-                    ctx.globalAlpha = Math.max(0, b.life);
-                    ctx.fillStyle = b.color;
-                    ctx.fillRect(b.x, b.y, b.size, b.size * 0.65);
-                    ctx.restore();
-                }
-
-                splashAnimId = requestAnimationFrame(loop);
-            }
-
-            if (splashAnimId) cancelAnimationFrame(splashAnimId);
-            loop();
-        }
-
-        function enterMainSite() {
-            const splash = document.getElementById('splash-screen');
-            if (!splash) return;
-            if (typeof window.triggerCelebrationBurst === 'function') {
-                window.triggerCelebrationBurst();
-            }
-            splash.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
-            setTimeout(() => {
-                splash.classList.add('hidden');
-                animateCounters();
-            }, 450);
-        }
-
-        function showSplashAgain() {
-            const splash = document.getElementById('splash-screen');
-            if (!splash) return;
-            splash.classList.remove('hidden', 'opacity-0', 'scale-105', 'pointer-events-none');
-            if (typeof window.triggerCelebrationBurst === 'function') {
-                window.triggerCelebrationBurst();
-            }
-        }
-
-        function toggleMobileMenu() {
-            const menu = document.getElementById('mobile-menu');
-            if (menu) menu.classList.toggle('hidden');
-        }
-
-        // ---------- COUNTERS ----------
-        function animateCounters() {
-            const studentsEl = document.getElementById('stat-students');
-            const teachersEl = document.getElementById('stat-teachers');
-            const targetStudents = Number(appData.settings?.students ?? 650);
-            const targetTeachers = Number(appData.settings?.teachers ?? 40);
-
-            runCounter(studentsEl, targetStudents, 750);
-            runCounter(teachersEl, targetTeachers, 750);
-        }
-
-        function runCounter(el, target, duration) {
-            if (!el) return;
-            const safeTarget = Number.isFinite(target) ? Math.max(0, Math.round(target)) : 0;
-            const startTime = performance.now();
-
-            function step(now) {
-                const progress = Math.min(1, (now - startTime) / duration);
-                const eased = 1 - Math.pow(1 - progress, 3);
-                el.textContent = String(Math.round(eased * safeTarget));
-                if (progress < 1) {
-                    requestAnimationFrame(step);
-                } else {
-                    el.textContent = String(safeTarget);
-                }
-            }
-            requestAnimationFrame(step);
-        }
-
-        // ---------- RENDER ALL SECTIONS ----------
-        function renderAll() {
-            renderSettings();
-            renderNews();
-            renderGallery();
-            renderSchedule();
-            renderEvents();
-
-            if (isAdminLoggedIn) {
-                renderAdminLists();
-            }
-        }
-
-        function renderSettings() {
-            const greeting = appData.settings?.greeting || "Kirib kelayotgan 2027-yil muborak!";
-            const splashGreeting = document.getElementById('splash-greeting-text');
-            if (splashGreeting) splashGreeting.textContent = greeting;
-
-            const studentsEl = document.getElementById('stat-students');
-            const teachersEl = document.getElementById('stat-teachers');
-            if (studentsEl) studentsEl.textContent = String(appData.settings?.students ?? 650);
-            if (teachersEl) teachersEl.textContent = String(appData.settings?.teachers ?? 40);
-
-            const gInput = document.getElementById('setting-greeting-input');
-            const sInput = document.getElementById('setting-students-input');
-            const tInput = document.getElementById('setting-teachers-input');
-            if (gInput) gInput.value = greeting;
-            if (sInput) sInput.value = appData.settings?.students ?? 650;
-            if (tInput) tInput.value = appData.settings?.teachers ?? 40;
-        }
-
-        function renderEmptyState(icon, title, subtitle) {
-            return `
-                <div class="col-span-full rounded-3xl border border-dashed border-white/15 bg-navy-900/40 p-10 text-center space-y-2">
-                    <div class="w-12 h-12 mx-auto rounded-2xl bg-white/5 flex items-center justify-center text-gold-400 text-xl">
-                        <i class="fa-solid ${icon}"></i>
-                    </div>
-                    <h4 class="text-base font-bold text-white">${escapeHtml(title)}</h4>
-                    <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">${escapeHtml(subtitle)}</p>
-                </div>
-            `;
-        }
-
-        function renderNews() {
-            const grid = document.getElementById('news-grid');
-            if (!grid) return;
-
-            if (!appData.news.length) {
-                grid.innerHTML = renderEmptyState(
-                    'fa-newspaper',
-                    'Hozircha yangiliklar yo‘q',
-                    'Admin panel orqali birinchi yangilik yoki e’lonni joylashtirishingiz mumkin.'
-                );
-                return;
-            }
-
-            grid.innerHTML = appData.news.map(item => `
-                <article class="glass-card rounded-3xl p-6 border border-white/10 hover:border-gold-400/40 transition flex flex-col justify-between gap-4">
-                    <div class="space-y-3">
-                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/15 text-gold-300 text-xs font-semibold">
-                            <i class="fa-regular fa-calendar"></i>
-                            <span>${escapeHtml(item.date || '2027')}</span>
-                        </div>
-                        <h4 class="text-lg sm:text-xl font-extrabold text-white leading-snug">${escapeHtml(item.title)}</h4>
-                        <p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(item.body)}</p>
-                    </div>
-                </article>
-            `).join('');
-        }
-
-        function renderGallery() {
-            const galleryGrid = document.getElementById('gallery-grid');
-            if (!galleryGrid) return;
-
-            if (!appData.gallery.length) {
-                galleryGrid.innerHTML = renderEmptyState(
-                    'fa-photo-film',
-                    'Galereya hozircha bo‘sh',
-                    'Admin paneldan rasm yoki video qo‘shganingizda barcha foydalanuvchilarda ko‘rinadi.'
-                );
-                return;
-            }
-
-            galleryGrid.innerHTML = appData.gallery.map(item => {
-                const isVideo = item.type === 'video-url';
-                let mediaPreview = '';
-
-                if (isVideo) {
-                    const parsed = parseVideoEmbedUrl(item.url);
-                    if (parsed.kind === 'iframe') {
-                        mediaPreview = `
-                            <div class="w-full h-full bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 flex flex-col items-center justify-center p-6 text-center">
-                                <div class="w-16 h-16 rounded-full bg-gold-500/20 border border-gold-400/50 flex items-center justify-center text-gold-400 text-2xl mb-3 group-hover:scale-110 transition-transform">
-                                    <i class="fa-solid fa-play ml-1"></i>
-                                </div>
-                                <span class="text-xs font-semibold uppercase tracking-wider text-gold-300">Video lavha</span>
-                            </div>
-                        `;
-                    } else {
-                        mediaPreview = `<video src="${escapeAttr(parsed.src)}" class="w-full h-full object-cover" muted playsinline preload="metadata"></video>`;
-                    }
-                } else {
-                    mediaPreview = `<img src="${escapeAttr(item.url)}" onerror="this.src='https://placehold.co/800x600/0d1d3a/fbbf24?text=Rasm'" alt="${escapeAttr(item.title)}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">`;
-                }
-
-                return `
-                    <div onclick="openLightbox('${escapeAttr(item.url)}', '${escapeAttr(item.title)}', '${escapeAttr(item.type)}', '${escapeAttr(item.caption || '')}')"
-                         class="group relative h-64 rounded-3xl overflow-hidden border border-white/10 hover:border-gold-400/50 cursor-pointer shadow-lg bg-navy-900">
-                        ${mediaPreview}
-                        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/35 to-transparent flex flex-col justify-end p-5">
-                            <div class="flex items-end justify-between gap-3">
-                                <div>
-                                    <h4 class="text-white font-bold text-sm sm:text-base">${escapeHtml(item.title)}</h4>
-                                    ${item.caption ? `<p class="text-xs text-slate-300 mt-1 line-clamp-2">${escapeHtml(item.caption)}</p>` : ''}
-                                </div>
-                                <span class="w-9 h-9 rounded-full bg-gold-500/90 text-navy-950 flex items-center justify-center shrink-0">
-                                    <i class="fa-solid ${isVideo ? 'fa-play' : 'fa-expand'} text-xs"></i>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function renderSchedule() {
-            const container = document.getElementById('schedule-container');
-            if (!container) return;
-
-            if (!appData.schedule.length) {
-                container.innerHTML = `
-                    <div class="p-10 text-center space-y-2">
-                        <div class="w-12 h-12 mx-auto rounded-2xl bg-white/5 flex items-center justify-center text-gold-400 text-xl">
-                            <i class="fa-solid fa-table-list"></i>
-                        </div>
-                        <h4 class="text-base font-bold text-white">Dars jadvali hali kiritilmagan</h4>
-                        <p class="text-xs sm:text-sm text-slate-400">Admin paneldagi "Dars jadvali" bo‘limidan sinflar jadvalini qo‘shing.</p>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = `
-                <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b border-white/10 bg-navy-900/80 text-xs uppercase tracking-wider text-gold-300">
-                                <th class="py-4 px-5">Sinf</th>
-                                <th class="py-4 px-5">Kun</th>
-                                <th class="py-4 px-5">Vaqt</th>
-                                <th class="py-4 px-5">Fan</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-white/10 text-sm">
-                            ${appData.schedule.map(row => `
-                                <tr class="hover:bg-white/5 transition">
-                                    <td class="py-3.5 px-5 font-bold text-white">${escapeHtml(row.className)}</td>
-                                    <td class="py-3.5 px-5 text-slate-300">${escapeHtml(row.day)}</td>
-                                    <td class="py-3.5 px-5 text-gold-300 font-medium">${escapeHtml(row.time)}</td>
-                                    <td class="py-3.5 px-5 text-slate-200">${escapeHtml(row.subject)}</td>
-                                </tr>
-                            `).join('')}
-                        </tbody>
-                    </table>
-                </div>
-            `;
-        }
-
-        function renderEvents() {
-            const grid = document.getElementById('events-grid');
-            if (!grid) return;
-
-            if (!appData.events.length) {
-                grid.innerHTML = renderEmptyState(
-                    'fa-calendar-check',
-                    'Tadbirlar ro‘yxati bo‘sh',
-                    'Rejalashtirilgan maktab tadbirlarini Admin panel orqali qo‘shishingiz mumkin.'
-                );
-                return;
-            }
-
-            grid.innerHTML = appData.events.map(ev => `
-                <div class="glass-card rounded-3xl p-6 border border-white/10 hover:border-gold-400/40 transition space-y-3">
-                    <div class="flex items-center justify-between gap-2 text-xs font-semibold text-gold-300">
-                        <span><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(ev.date || '2027')}</span>
-                        ${ev.location ? `<span class="text-slate-400"><i class="fa-solid fa-location-dot mr-1 text-blue-400"></i>${escapeHtml(ev.location)}</span>` : ''}
-                    </div>
-                    <h4 class="text-lg font-extrabold text-white">${escapeHtml(ev.title)}</h4>
-                    ${ev.description ? `<p class="text-sm text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(ev.description)}</p>` : ''}
-                </div>
-            `).join('');
-        }
-
-        // ---------- LIGHTBOX ----------
-        function openLightbox(url, title, type, caption = '') {
-            const modal = document.getElementById('lightbox-modal');
-            const content = document.getElementById('lightbox-content');
-            document.getElementById('lightbox-title').textContent = caption ? `${title} — ${caption}` : title;
-
-            if (type === 'video-url') {
-                const parsed = parseVideoEmbedUrl(url);
-                if (parsed.kind === 'iframe') {
-                    content.innerHTML = `
-                        <div class="w-full aspect-video">
-                            <iframe src="${escapeAttr(parsed.src)}" class="w-full h-full" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                        </div>
-                    `;
-                } else {
-                    content.innerHTML = `<video src="${escapeAttr(parsed.src)}" controls autoplay playsinline class="w-full max-h-[75vh] mx-auto"></video>`;
-                }
-            } else {
-                content.innerHTML = `<img src="${escapeAttr(url)}" alt="${escapeAttr(title)}" class="w-full max-h-[75vh] object-contain mx-auto">`;
-            }
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeLightbox() {
-            const modal = document.getElementById('lightbox-modal');
-            const content = document.getElementById('lightbox-content');
-            if (content) content.innerHTML = '';
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        // ---------- ADMIN MODAL & AUTH ----------
-        function openAdminModal(tabName = null) {
-            const modal = document.getElementById('admin-modal');
-            const loginView = document.getElementById('admin-login-view');
-            const dashView = document.getElementById('admin-dashboard-view');
-
-            if (isAdminLoggedIn) {
-                loginView.classList.add('hidden');
-                dashView.classList.remove('hidden');
-                dashView.classList.add('flex');
-                renderAdminLists();
-                if (tabName) switchAdminTab(tabName);
-            } else {
-                loginView.classList.remove('hidden');
-                dashView.classList.add('hidden');
-                dashView.classList.remove('flex');
-                document.getElementById('admin-login-error').classList.add('hidden');
-            }
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeAdminModal() {
-            const modal = document.getElementById('admin-modal');
-            if (modal) {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-        }
-
-        function handleAdminLogin(e) {
-            e.preventDefault();
-            const loginVal = document.getElementById('admin-login-input').value.trim();
-            const passVal = document.getElementById('admin-password-input').value.trim();
-            const errEl = document.getElementById('admin-login-error');
-
-            if (loginVal === ADMIN_CREDENTIALS.login && passVal === ADMIN_CREDENTIALS.pass) {
-                isAdminLoggedIn = true;
-                errEl.classList.add('hidden');
-                document.getElementById('admin-login-view').classList.add('hidden');
-                const dashView = document.getElementById('admin-dashboard-view');
-                dashView.classList.remove('hidden');
-                dashView.classList.add('flex');
-                renderAdminLists();
-                switchAdminTab('news');
-                showToast("Admin panelga xush kelibsiz!");
-            } else {
-                errEl.classList.remove('hidden');
-            }
-        }
-
-        function handleAdminLogout() {
-            isAdminLoggedIn = false;
-            document.getElementById('admin-login-input').value = '';
-            document.getElementById('admin-password-input').value = '';
-            document.getElementById('admin-dashboard-view').classList.add('hidden');
-            document.getElementById('admin-dashboard-view').classList.remove('flex');
-            document.getElementById('admin-login-view').classList.remove('hidden');
-            showToast("Admin paneldan chiqildi.");
-        }
-
-        function switchAdminTab(tab) {
-            document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.add('hidden'));
-            const activePanel = document.getElementById(`admin-tab-${tab}`);
-            if (activePanel) activePanel.classList.remove('hidden');
-
-            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-                if (btn.dataset.adminTab === tab) {
-                    btn.className = "admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-400 text-navy-950 cursor-pointer";
-                } else {
-                    btn.className = "admin-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white/5 text-slate-300 hover:bg-white/10 cursor-pointer";
-                }
+      }
+
+      function launchSalvo() {
+        [0.2, 0.4, 0.6, 0.8].forEach((r, idx) => {
+          setTimeout(() => {
+            rockets.push({
+              x: w * r,
+              y: h + 10,
+              targetY: h * (0.18 + Math.random() * 0.16),
+              vy: -(Math.random() * 3 + 7),
+              color: colors[Math.floor(Math.random() * colors.length)]
             });
+          }, idx * 140);
+        });
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.y += r.vy;
+          r.vy *= 0.985;
+          ctx.fillStyle = r.color;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
+          ctx.fill();
+          if (r.y <= r.targetY || r.vy > -1) {
+            burst(r.x, r.y, 44);
+            rockets.splice(i, 1);
+          }
         }
 
-        // ---------- CRUD: NEWS ----------
-        async function saveNewsItem(e) {
-            e.preventDefault();
-            const id = document.getElementById('news-edit-id').value;
-            const title = document.getElementById('news-title-input').value.trim();
-            const date = document.getElementById('news-date-input').value.trim() || "2027-yil";
-            const body = document.getElementById('news-body-input').value.trim();
-            if (!title || !body) return;
-
-            if (id) {
-                const idx = appData.news.findIndex(n => n.id === id);
-                if (idx !== -1) appData.news[idx] = { ...appData.news[idx], title, date, body };
-                showToast("Yangilik yangilandi!");
-            } else {
-                appData.news.unshift({
-                    id: 'news_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                    title,
-                    date,
-                    body
-                });
-                showToast("Yangi yangilik qo‘shildi!");
-            }
-
-            await saveData();
-            resetNewsForm();
-            renderAll();
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.vy += 0.045;
+          s.alpha -= 0.015;
+          if (s.alpha <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = s.alpha;
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, 2.2, 0, Math.PI * 2);
+          ctx.fill();
         }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(animate);
+      }
 
-        function editNewsItem(id) {
-            const item = appData.news.find(n => n.id === id);
-            if (!item) return;
-            switchAdminTab('news');
-            document.getElementById('news-edit-id').value = item.id;
-            document.getElementById('news-form-title').textContent = "Yangilikni tahrirlash";
-            document.getElementById('news-title-input').value = item.title;
-            document.getElementById('news-date-input').value = item.date;
-            document.getElementById('news-body-input').value = item.body;
-        }
+      window.addEventListener('resize', resize);
+      window.addEventListener('load', () => {
+        loadData();
+        renderStats();
+        renderVideos();
+        initAdmin();
+        initMobileMenu();
+        initReveal();
+        resize();
+        animate();
 
-        function resetNewsForm() {
-            document.getElementById('news-edit-id').value = '';
-            document.getElementById('news-form-title').textContent = "Yangi yangilik yoki e’lon qo‘shish";
-            document.getElementById('news-title-input').value = '';
-            document.getElementById('news-date-input').value = '';
-            document.getElementById('news-body-input').value = '';
-        }
-
-        async function deleteNewsItem(id) {
-            appData.news = appData.news.filter(n => n.id !== id);
-            await saveData();
-            renderAll();
-            showToast("Yangilik o‘chirildi!");
-        }
-
-        // ---------- CRUD: GALLERY (IMAGE + VIDEO + SUPABASE STORAGE) ----------
-        function toggleGalleryInputMode() {
-            const mode = document.getElementById('gallery-input-mode').value;
-            document.getElementById('gallery-url-wrapper').classList.toggle('hidden', mode !== 'url');
-            document.getElementById('gallery-file-wrapper').classList.toggle('hidden', mode !== 'file');
-        }
-
-        async function uploadMediaToSupabaseStorage(file) {
-            if (!isSupabaseReady || !supabase) {
-                throw new Error("Supabase ulanmagan");
-            }
-            const bucketName = (SUPABASE_CONFIG.bucket || "maktab-media").trim();
-            const rawExt = (file.name.split('.').pop() || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-            const ext = rawExt || (file.type.startsWith('video/') ? 'mp4' : 'jpg');
-            const uniquePath = `${ORGANIZATION_NAME}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
-
-            const { error: uploadError } = await supabase.storage
-                .from(bucketName)
-                .upload(uniquePath, file, {
-                    cacheControl: '3600',
-                    upsert: false,
-                    contentType: file.type || undefined
-                });
-
-            if (uploadError) {
-                throw uploadError;
-            }
-
-            const { data: publicData } = supabase.storage
-                .from(bucketName)
-                .getPublicUrl(uniquePath);
-
-            if (!publicData || !publicData.publicUrl) {
-                throw new Error("Ochiq havola olinmadi");
-            }
-
-            return publicData.publicUrl;
-        }
-
-        async function saveGalleryItem(e) {
-            e.preventDefault();
-            const id = document.getElementById('gallery-edit-id').value;
-            const title = document.getElementById('gallery-title-input').value.trim();
-            const type = document.getElementById('gallery-type-input').value;
-            const mode = document.getElementById('gallery-input-mode').value;
-            const caption = document.getElementById('gallery-caption-input').value.trim();
-
-            if (!title) return;
-
-            let url = '';
-            const existingItem = id ? appData.gallery.find(g => g.id === id) : null;
-
-            if (mode === 'url') {
-                url = document.getElementById('gallery-url-input').value.trim();
-                if (!url) {
-                    showToast("Iltimos, rasm yoki video havolasini kiriting!", "error");
-                    return;
-                }
-            } else {
-                const fileInput = document.getElementById('gallery-file-input');
-                const file = fileInput.files[0];
-
-                if (!file) {
-                    if (existingItem && existingItem.url) {
-                        url = existingItem.url;
-                    } else {
-                        showToast("Iltimos, rasm yoki video fayl tanlang!", "error");
-                        return;
-                    }
-                } else {
-                    if (isSupabaseReady && supabase) {
-                        try {
-                            showToast("Fayl Supabase Storage'ga yuklanmoqda...");
-                            url = await uploadMediaToSupabaseStorage(file);
-                        } catch (err) {
-                            console.error("Storage yuklash xatosi:", err);
-                            showToast("Storage'ga yuklashda xato: " + (err.message || "qayta urinib ko'ring"), "error");
-                            return;
-                        }
-                    } else {
-                        if (file.size > 3 * 1024 * 1024) {
-                            showToast("Mahalliy rejimda fayl 3 MB dan katta bo‘lmasligi kerak!", "error");
-                            return;
-                        }
-                        url = await new Promise((resolve, reject) => {
-                            const reader = new FileReader();
-                            reader.onload = () => resolve(reader.result);
-                            reader.onerror = reject;
-                            reader.readAsDataURL(file);
-                        });
-                    }
-                }
-            }
-
-            if (id) {
-                const idx = appData.gallery.findIndex(g => g.id === id);
-                if (idx !== -1) {
-                    appData.gallery[idx] = { ...appData.gallery[idx], title, type, url, caption };
-                }
-                showToast("Galereya elementi yangilandi!");
-            } else {
-                appData.gallery.unshift({
-                    id: 'gal_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                    title,
-                    type,
-                    url,
-                    caption
-                });
-                showToast("Galereyaga yangi material qo‘shildi!");
-            }
-
-            await saveData();
-            resetGalleryForm();
-            renderAll();
-        }
-
-        function editGalleryItem(id) {
-            const item = appData.gallery.find(g => g.id === id);
-            if (!item) return;
-            switchAdminTab('gallery');
-            document.getElementById('gallery-edit-id').value = item.id;
-            document.getElementById('gallery-form-title').textContent = "Galereya elementini tahrirlash";
-            document.getElementById('gallery-title-input').value = item.title;
-            document.getElementById('gallery-type-input').value = item.type;
-            document.getElementById('gallery-input-mode').value = 'url';
-            toggleGalleryInputMode();
-            document.getElementById('gallery-url-input').value = item.url.startsWith('data:') ? '' : item.url;
-            document.getElementById('gallery-caption-input').value = item.caption || '';
-        }
-
-        function resetGalleryForm() {
-            document.getElementById('gallery-edit-id').value = '';
-            document.getElementById('gallery-form-title').textContent = "Galereyaga rasm yoki video qo‘shish";
-            document.getElementById('gallery-title-input').value = '';
-            document.getElementById('gallery-type-input').value = 'image';
-            document.getElementById('gallery-input-mode').value = 'url';
-            toggleGalleryInputMode();
-            document.getElementById('gallery-url-input').value = '';
-            document.getElementById('gallery-file-input').value = '';
-            document.getElementById('gallery-caption-input').value = '';
-        }
-
-        async function deleteGalleryItem(id) {
-            appData.gallery = appData.gallery.filter(g => g.id !== id);
-            await saveData();
-            renderAll();
-            showToast("Galereya elementi o‘chirildi!");
-        }
-
-        // ---------- CRUD: SCHEDULE ----------
-        async function saveScheduleItem(e) {
-            e.preventDefault();
-            const id = document.getElementById('schedule-edit-id').value;
-            const className = document.getElementById('schedule-class-input').value.trim();
-            const day = document.getElementById('schedule-day-input').value.trim();
-            const time = document.getElementById('schedule-time-input').value.trim();
-            const subject = document.getElementById('schedule-subject-input').value.trim();
-            if (!className || !day || !time || !subject) return;
-
-            if (id) {
-                const idx = appData.schedule.findIndex(s => s.id === id);
-                if (idx !== -1) appData.schedule[idx] = { ...appData.schedule[idx], className, day, time, subject };
-                showToast("Dars jadvali yangilandi!");
-            } else {
-                appData.schedule.push({
-                    id: 'sch_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                    className,
-                    day,
-                    time,
-                    subject
-                });
-                showToast("Dars jadvaliga qator qo‘shildi!");
-            }
-
-            await saveData();
-            resetScheduleForm();
-            renderAll();
-        }
-
-        function editScheduleItem(id) {
-            const item = appData.schedule.find(s => s.id === id);
-            if (!item) return;
-            switchAdminTab('schedule');
-            document.getElementById('schedule-edit-id').value = item.id;
-            document.getElementById('schedule-form-title').textContent = "Dars jadvalini tahrirlash";
-            document.getElementById('schedule-class-input').value = item.className;
-            document.getElementById('schedule-day-input').value = item.day;
-            document.getElementById('schedule-time-input').value = item.time;
-            document.getElementById('schedule-subject-input').value = item.subject;
-        }
-
-        function resetScheduleForm() {
-            document.getElementById('schedule-edit-id').value = '';
-            document.getElementById('schedule-form-title').textContent = "Dars jadvaliga qator qo‘shish";
-            document.getElementById('schedule-class-input').value = '';
-            document.getElementById('schedule-day-input').value = '';
-            document.getElementById('schedule-time-input').value = '';
-            document.getElementById('schedule-subject-input').value = '';
-        }
-
-        async function deleteScheduleItem(id) {
-            appData.schedule = appData.schedule.filter(s => s.id !== id);
-            await saveData();
-            renderAll();
-            showToast("Jadval qatori o‘chirildi!");
-        }
-
-        // ---------- CRUD: EVENTS ----------
-        async function saveEventItem(e) {
-            e.preventDefault();
-            const id = document.getElementById('event-edit-id').value;
-            const title = document.getElementById('event-title-input').value.trim();
-            const date = document.getElementById('event-date-input').value.trim();
-            const location = document.getElementById('event-location-input').value.trim();
-            const description = document.getElementById('event-desc-input').value.trim();
-            if (!title) return;
-
-            if (id) {
-                const idx = appData.events.findIndex(ev => ev.id === id);
-                if (idx !== -1) appData.events[idx] = { ...appData.events[idx], title, date, location, description };
-                showToast("Tadbir yangilandi!");
-            } else {
-                appData.events.unshift({
-                    id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-                    title,
-                    date,
-                    location,
-                    description
-                });
-                showToast("Yangi tadbir qo‘shildi!");
-            }
-
-            await saveData();
-            resetEventForm();
-            renderAll();
-        }
-
-        function editEventItem(id) {
-            const item = appData.events.find(ev => ev.id === id);
-            if (!item) return;
-            switchAdminTab('events');
-            document.getElementById('event-edit-id').value = item.id;
-            document.getElementById('event-form-title').textContent = "Tadbirni tahrirlash";
-            document.getElementById('event-title-input').value = item.title;
-            document.getElementById('event-date-input').value = item.date || '';
-            document.getElementById('event-location-input').value = item.location || '';
-            document.getElementById('event-desc-input').value = item.description || '';
-        }
-
-        function resetEventForm() {
-            document.getElementById('event-edit-id').value = '';
-            document.getElementById('event-form-title').textContent = "Yangi tadbir qo‘shish";
-            document.getElementById('event-title-input').value = '';
-            document.getElementById('event-date-input').value = '';
-            document.getElementById('event-location-input').value = '';
-            document.getElementById('event-desc-input').value = '';
-        }
-
-        async function deleteEventItem(id) {
-            appData.events = appData.events.filter(ev => ev.id !== id);
-            await saveData();
-            renderAll();
-            showToast("Tadbir o‘chirildi!");
-        }
-
-        // ---------- SETTINGS ----------
-        async function saveSiteSettings(e) {
-            e.preventDefault();
-            const greeting = document.getElementById('setting-greeting-input').value.trim() || "Kirib kelayotgan 2027-yil muborak!";
-            const students = Math.max(0, Number(document.getElementById('setting-students-input').value) || 0);
-            const teachers = Math.max(0, Number(document.getElementById('setting-teachers-input').value) || 0);
-
-            appData.settings = { greeting, students, teachers };
-            await saveData();
-            renderAll();
-            animateCounters();
-            showToast("Sozlamalar saqlandi!");
-        }
-
-        // ---------- ADMIN LISTS RENDER ----------
-        function renderAdminLists() {
-            const newsList = document.getElementById('admin-news-list');
-            if (newsList) {
-                newsList.innerHTML = appData.news.length ? appData.news.map(n => `
-                    <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-navy-900/60 border border-white/10">
-                        <div class="min-w-0">
-                            <div class="font-bold text-sm text-white truncate">${escapeHtml(n.title)}</div>
-                            <div class="text-xs text-slate-400">${escapeHtml(n.date || '')}</div>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button onclick="editNewsItem('${escapeAttr(n.id)}')" class="px-3 py-1.5 rounded-lg bg-blue-500/20 text-blue-300 text-xs font-semibold hover:bg-blue-500/30 cursor-pointer">Tahrir</button>
-                            <button onclick="deleteNewsItem('${escapeAttr(n.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-semibold hover:bg-rose-500/30 cursor-pointer">O‘chirish</button>
-                        </div>
-                    </div>
-                `).join('') : `<p class="text-xs text-slate-400">Hozircha yangiliklar yo‘q.</p>`;
-            }
-
-            const galList = document.getElementById('admin-gallery-list');
-            if (galList) {
-                galList.innerHTML = appData.gallery.length ? appData.gallery.map(g => `
-                    <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-navy-900/60 border border-white/10">
-                        <div class="min-w-0">
-                            <div class="font-bold text-sm text-white truncate">${escapeHtml(g.title)}</div>
-                            <div class="text-xs text-gold-300">${g.type === 'video-url' ? 'Video' : 'Rasm'}</div>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button onclick="editGalleryItem('${escapeAttr(g.id)}')" class="px-3 py-1.5 rounded-lg bg-blue-500/20 text-blue-300 text-xs font-semibold hover:bg-blue-500/30 cursor-pointer">Tahrir</button>
-                            <button onclick="deleteGalleryItem('${escapeAttr(g.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-semibold hover:bg-rose-500/30 cursor-pointer">O‘chirish</button>
-                        </div>
-                    </div>
-                `).join('') : `<p class="text-xs text-slate-400">Hozircha galereya elementlari yo‘q.</p>`;
-            }
-
-            const schList = document.getElementById('admin-schedule-list');
-            if (schList) {
-                schList.innerHTML = appData.schedule.length ? appData.schedule.map(s => `
-                    <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-navy-900/60 border border-white/10">
-                        <div class="min-w-0">
-                            <div class="font-bold text-sm text-white truncate">${escapeHtml(s.className)} — ${escapeHtml(s.subject)}</div>
-                            <div class="text-xs text-slate-400">${escapeHtml(s.day)} • ${escapeHtml(s.time)}</div>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button onclick="editScheduleItem('${escapeAttr(s.id)}')" class="px-3 py-1.5 rounded-lg bg-blue-500/20 text-blue-300 text-xs font-semibold hover:bg-blue-500/30 cursor-pointer">Tahrir</button>
-                            <button onclick="deleteScheduleItem('${escapeAttr(s.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-semibold hover:bg-rose-500/30 cursor-pointer">O‘chirish</button>
-                        </div>
-                    </div>
-                `).join('') : `<p class="text-xs text-slate-400">Hozircha dars jadvali yo‘q.</p>`;
-            }
-
-            const evList = document.getElementById('admin-events-list');
-            if (evList) {
-                evList.innerHTML = appData.events.length ? appData.events.map(ev => `
-                    <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-navy-900/60 border border-white/10">
-                        <div class="min-w-0">
-                            <div class="font-bold text-sm text-white truncate">${escapeHtml(ev.title)}</div>
-                            <div class="text-xs text-slate-400">${escapeHtml(ev.date || '')} ${ev.location ? '• ' + escapeHtml(ev.location) : ''}</div>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button onclick="editEventItem('${escapeAttr(ev.id)}')" class="px-3 py-1.5 rounded-lg bg-blue-500/20 text-blue-300 text-xs font-semibold hover:bg-blue-500/30 cursor-pointer">Tahrir</button>
-                            <button onclick="deleteEventItem('${escapeAttr(ev.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-semibold hover:bg-rose-500/30 cursor-pointer">O‘chirish</button>
-                        </div>
-                    </div>
-                `).join('') : `<p class="text-xs text-slate-400">Hozircha tadbirlar yo‘q.</p>`;
-            }
-        }
-
-        // Expose handlers to inline HTML event attributes
-        Object.assign(window, {
-            enterMainSite,
-            showSplashAgain,
-            toggleMobileMenu,
-            openLightbox,
-            closeLightbox,
-            openAdminModal,
-            closeAdminModal,
-            handleAdminLogin,
-            handleAdminLogout,
-            switchAdminTab,
-            clearAllUserData,
-            saveNewsItem,
-            editNewsItem,
-            resetNewsForm,
-            deleteNewsItem,
-            toggleGalleryInputMode,
-            saveGalleryItem,
-            editGalleryItem,
-            resetGalleryForm,
-            deleteGalleryItem,
-            saveScheduleItem,
-            editScheduleItem,
-            resetScheduleForm,
-            deleteScheduleItem,
-            saveEventItem,
-            editEventItem,
-            resetEventForm,
-            deleteEventItem,
-            saveSiteSettings
+        document.getElementById('fireworkBtn').addEventListener('click', launchSalvo);
+        document.getElementById('bigSalvoBtn').addEventListener('click', () => {
+          launchSalvo();
+          setTimeout(launchSalvo, 550);
+        });
+        document.addEventListener('pointerdown', (e) => {
+          if (e.target.closest('button, a, video, input, iframe')) return;
+          burst(e.clientX, e.clientY, 26);
         });
 
-        // ---------- INIT ON LOAD ----------
-        window.addEventListener('DOMContentLoaded', () => {
-            renderAll();
-            initSplashCanvas();
-            initCloudSync();
-        });
-    </script>
+        setTimeout(launchSalvo, 400);
+      });
+    })();
+  </script>
 </body>
 </html>
