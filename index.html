@@ -141,6 +141,9 @@
         </nav>
 
         <div class="flex items-center gap-2">
+          <button id="openQrBtn" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold glass text-slate-200 hover:text-amber-300 hover:bg-white/10 transition cursor-pointer">
+            QR kod
+          </button>
           <button id="openAdminBtn" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/30 transition cursor-pointer">
             Admin panel
           </button>
@@ -165,6 +168,34 @@
           “Bizning maqsadimiz — maktabimizni butun dunyoga tanitish.”<br />
           <span class="text-amber-300/90 text-sm font-medium">Ekranga bossangiz — bayramona salyut otiladi 🎆</span>
         </p>
+
+        <!-- 2027-yilgacha jonli sanoq (Countdown) -->
+        <div id="countdownWrap" class="max-w-xl mx-auto mb-8 glass rounded-3xl p-4 sm:p-5 border border-amber-400/25">
+          <div class="text-xs font-semibold uppercase tracking-widest text-amber-300/90 mb-3">
+            2027-yilgacha qoldi
+          </div>
+          <div class="grid grid-cols-4 gap-2 sm:gap-3">
+            <div class="rounded-2xl bg-slate-950/60 border border-white/10 py-3 px-2">
+              <div id="cdDays" class="text-2xl sm:text-3xl font-black text-gradient tabular-nums">00</div>
+              <div class="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">Kun</div>
+            </div>
+            <div class="rounded-2xl bg-slate-950/60 border border-white/10 py-3 px-2">
+              <div id="cdHours" class="text-2xl sm:text-3xl font-black text-gradient tabular-nums">00</div>
+              <div class="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">Soat</div>
+            </div>
+            <div class="rounded-2xl bg-slate-950/60 border border-white/10 py-3 px-2">
+              <div id="cdMinutes" class="text-2xl sm:text-3xl font-black text-gradient tabular-nums">00</div>
+              <div class="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">Daqiqa</div>
+            </div>
+            <div class="rounded-2xl bg-slate-950/60 border border-white/10 py-3 px-2">
+              <div id="cdSeconds" class="text-2xl sm:text-3xl font-black text-gradient tabular-nums">00</div>
+              <div class="text-[11px] sm:text-xs text-slate-400 font-medium mt-0.5">Soniya</div>
+            </div>
+          </div>
+          <div id="cdDoneMsg" class="hidden text-amber-300 font-bold text-sm sm:text-base mt-3">
+            🎉 2027-yil muborak bo‘lsin! 🎉
+          </div>
+        </div>
 
         <div class="flex flex-wrap items-center justify-center gap-3">
           <a href="#videos" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-amber-500/25 hover:brightness-110 transition">
@@ -293,6 +324,29 @@
       <p class="font-semibold text-slate-200">32-maktab | 2027 Bayramona Portal</p>
       <p class="mt-1">Sayt muallifi: <span class="text-amber-300 font-medium">Uchqunbek Moxirjanov</span></p>
     </footer>
+  </div>
+
+  <!-- QR Kod Modali -->
+  <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
+    <div id="qrBackdrop" class="absolute inset-0"></div>
+    <div class="relative z-10 w-full max-w-sm glass rounded-3xl p-6 text-center shadow-2xl border border-amber-400/25">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-extrabold text-white">Sayt QR kodi</h3>
+        <button id="closeQrBtn" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold transition cursor-pointer">✕</button>
+      </div>
+      <div class="bg-white rounded-2xl p-4 inline-flex items-center justify-center mb-4 shadow-lg">
+        <img id="qrImage" src="" alt="Sayt QR kodi" class="w-52 h-52 object-contain" />
+      </div>
+      <p id="qrUrlText" class="text-xs text-slate-300 break-all mb-4 px-2"></p>
+      <div class="flex gap-2 justify-center">
+        <button id="copyQrLinkBtn" class="px-4 py-2.5 rounded-xl glass text-xs font-bold text-amber-300 hover:bg-white/10 transition cursor-pointer">
+          Havolani nusxalash
+        </button>
+        <a id="downloadQrBtn" href="#" download="32-maktab-qr.png" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-xs font-bold hover:brightness-110 transition">
+          Yuklab olish
+        </a>
+      </div>
+    </div>
   </div>
 
   <!-- Admin Panel Modali -->
@@ -612,6 +666,46 @@
     // =========================================================================
     // 6. ADMIN PANEL BOSHQARUVI
     // =========================================================================
+    function initQrModal() {
+      const modal = document.getElementById('qrModal');
+      const openBtn = document.getElementById('openQrBtn');
+      const closeBtn = document.getElementById('closeQrBtn');
+      const backdrop = document.getElementById('qrBackdrop');
+      const qrImage = document.getElementById('qrImage');
+      const qrUrlText = document.getElementById('qrUrlText');
+      const copyBtn = document.getElementById('copyQrLinkBtn');
+      const downloadBtn = document.getElementById('downloadQrBtn');
+
+      function openQr() {
+        const currentUrl = window.location.href;
+        const qrSrc = `https://api.qrserver.com/v1/create-qr-code/?size=320x320&data=${encodeURIComponent(currentUrl)}`;
+        qrImage.src = qrSrc;
+        qrUrlText.textContent = currentUrl;
+        downloadBtn.href = qrSrc;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeQr() {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      openBtn.addEventListener('click', openQr);
+      closeBtn.addEventListener('click', closeQr);
+      backdrop.addEventListener('click', closeQr);
+
+      copyBtn.addEventListener('click', () => {
+        const temp = document.createElement('textarea');
+        temp.value = window.location.href;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        temp.remove();
+        showToast('Sayt havolasi nusxalandi!', 'success');
+      });
+    }
+
     function initAdmin() {
       const modal = document.getElementById('adminModal');
       const openBtn = document.getElementById('openAdminBtn');
@@ -841,9 +935,52 @@
       loop();
     }
 
+    // =========================================================================
+    // 8. 2027-YILGACHA JONLI SANOQ (COUNTDOWN)
+    // =========================================================================
+    function initCountdown() {
+      const target = new Date('2027-01-01T00:00:00+05:00').getTime();
+      const dEl = document.getElementById('cdDays');
+      const hEl = document.getElementById('cdHours');
+      const mEl = document.getElementById('cdMinutes');
+      const sEl = document.getElementById('cdSeconds');
+      const doneMsg = document.getElementById('cdDoneMsg');
+      if (!dEl || !hEl || !mEl || !sEl) return;
+
+      const pad = (n) => String(n).padStart(2, '0');
+
+      function update() {
+        const now = Date.now();
+        const diff = target - now;
+
+        if (diff <= 0) {
+          dEl.textContent = '00';
+          hEl.textContent = '00';
+          mEl.textContent = '00';
+          sEl.textContent = '00';
+          if (doneMsg) doneMsg.classList.remove('hidden');
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        dEl.textContent = pad(days);
+        hEl.textContent = pad(hours);
+        mEl.textContent = pad(minutes);
+        sEl.textContent = pad(seconds);
+      }
+
+      update();
+      setInterval(update, 1000);
+    }
+
     window.addEventListener('load', () => {
       initCursorGlow();
       initFireworks();
+      initCountdown();
       initAdmin();
       loadData();
     });
